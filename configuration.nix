@@ -6,12 +6,16 @@
 
 let
   home-manager = builtins.fetchTarball https://github.com/nix-community/home-manager/archive/release-25.05.tar.gz;
+  nixvim = import (builtins.fetchGit {
+    url = "https://github.com/nix-community/nixvim.git";
+    ref = "nixos-25.05";
+  });
 in 
 {
   imports = [ 
-    # Include the results of the hardware scan.
     ./hardware-configuration.nix
     (import "${home-manager}/nixos")
+    nixvim.nixosModules.nixvim
   ];
 
   # Bootloader.
@@ -83,6 +87,15 @@ in
   # Enable touchpad support (enabled default in most desktopManager).
   # services.xserver.libinput.enable = true;
 
+  # Optimise nix store
+  nix.optimise.automatic = true;
+  # Automatic garbage collection
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 30d";
+  };
+
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.me = {
     isNormalUser = true;
@@ -119,8 +132,8 @@ in
   environment.systemPackages = with pkgs; [
     librewolf
     anki
-    git
-    gh
+    git gh
+    nh
 
     # terminal
     vim
@@ -129,6 +142,10 @@ in
     lolcat
     eza
     glow
+    terminal-colors
+
+    # clipboards
+    xclip wayclip
   ];
 
   # Fonts
@@ -144,6 +161,75 @@ in
         monospace = [ "Iosevka" ];
       };
     };
+  };
+
+  programs.nixvim = {
+    enable = true;
+
+    colorschemes.catppuccin = {
+      enable = true;
+      settings.flavour = "mocha";
+    };
+    
+    highlightOverride = {
+      # Set background color to terminal default
+      normal.ctermbg = "none";
+      normalNC.ctermbg = "none";
+      nonText.ctermbg = "none";
+      nonTextNC.ctermbg = "none";
+
+      # Change colour of the split bar
+      #vertSplit = { ctermfg = "none"; ctermbg = "none"; };
+
+      #statusLine = { ctermfg = "007"; ctermbg = "none"; };
+      #statusLineNC = { ctermfg = "007"; ctermbg = "none"; };
+    };
+
+    extraPlugins = [
+      pkgs.vimPlugins.nerdtree
+      pkgs.vimPlugins.vim-peekaboo
+    ];
+
+    extraConfigVim = ''
+      " Enable line numbers
+      set number
+
+      " Tabs and indentation
+      "set noexpandtab " expandtab makes <Tab> insert spaces
+      set tabstop=4 " width of tab
+      set shiftwidth=4 smarttab " width of indent
+      set smartindent
+
+      " Wrap behaviour
+      set breakindent
+      set linebreak
+
+      " Indent by 2 additional characters for wrapped lines
+      set breakindentopt=shift:3,min:40,sbr
+      set showbreak=>>  
+
+      " Stop mouse use from being weird
+      augroup NO_CURSOR_MOVE_ON_FOCUS
+        au!
+        au FocusLost * let g:oldmouse=&mouse | set mouse=
+        au FocusGained * if exists('g:oldmouse') | let &mouse=g:oldmouse | unlet g:oldmouse | endif
+      augroup END
+
+      " Fix weird colors on tmux
+      if !has('gui_running') && &term =~ '\%(screen\|tmux\)'
+        let &t_8f = "\<Esc>[38;2;%lu;%lu;%lum"
+        let &t_8b = "\<Esc>[48;2;%lu;%lu;%lum"
+      endif
+
+      " Plugin config
+
+      " Fix NERDTree being weird
+      let g:NERDTreeMinimalMenu=1
+      
+      " Open NERDTree everywhere
+      "autocmd VimEnter * NERDTree
+      "autocmd BufWinEnter * NERDTreeMirror
+    '';
   };
 
   # Some programs need SUID wrappers, can be configured further or are

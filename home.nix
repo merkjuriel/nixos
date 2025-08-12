@@ -1,14 +1,7 @@
 { config, pkgs, lib, ... }:
 
-let
-  nixvim = import (builtins.fetchGit {
-    url = "https://github.com/nix-community/nixvim.git";
-    ref = "nixos-25.05";
-  });
-in
 {
   imports = [
-    nixvim.homeModules.nixvim
   ];
 
   # Home Manager needs a bit of information about you and the
@@ -28,22 +21,6 @@ in
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
-
-  programs.git = {
-    enable = true;
-    userName = "writeblankspace";
-    userEmail = "75297066+writeblankspace@users.noreply.github.com";
-
-    aliases = {
-      graph = "-c core.pager='less -SRF' log --graph --all --decorate --abbrev-commit --relative-date";
-    };
-
-    extraConfig = {
-      init = { defaultBranch = "main"; };
-      credential.helper = "${ pkgs.git.override { withLibsecret = true; } }/bin/git-credential-libsecret";
-      safe = { directory = "/etc/nixos"; };
-    };
-  };
 
   programs.zsh = {
     enable = true;
@@ -74,6 +51,22 @@ in
          
         %F{002}┌─(%F{001}%B%n@%m%b%F{002})─[%f%B%~%b%F{002}]
         └─%F{001}%B$%b%f '';
+    };
+  };
+
+  programs.git = {
+    enable = true;
+    userName = "writeblankspace";
+    userEmail = "75297066+writeblankspace@users.noreply.github.com";
+
+    aliases = {
+      graph = "-c core.pager='less -SRF' log --graph --all --decorate --abbrev-commit --relative-date";
+    };
+
+    extraConfig = {
+      init = { defaultBranch = "main"; };
+      credential.helper = "${ pkgs.git.override { withLibsecret = true; } }/bin/git-credential-libsecret";
+      safe = { directory = "/etc/nixos"; };
     };
   };
 
@@ -137,15 +130,6 @@ in
       # Initialize TMUX plugin manager (keep this line at the very bottom of tmux.conf)
       run '~/.tmux/plugins/tpm/tpm'
     '';
-  };
-
-  programs.nixvim = {
-    enable = true;
-
-    colorschemes.catppuccin = {
-      enable = true;
-      settings.flavour = "mocha";
-    };
   };
 
   programs.vscode = {
