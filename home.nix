@@ -42,7 +42,7 @@
     };
 
     # Welcome message
-    initContent = lib.mkOrder 1200 ''echo "Welcome!" | lolcat'';
+    #initContent = lib.mkOrder 1200 ''echo "Welcome!" | lolcat'';
 
     localVariables = {
       ENABLE_CORRECTION = "true";
