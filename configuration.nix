@@ -58,6 +58,9 @@ in
   # Enable the KDE Plasma Desktop Environment.
   services.displayManager.sddm.enable = true;
   services.desktopManager.plasma6.enable = true;
+  
+  # Enable Niri Wayland compositor
+  programs.niri.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {
@@ -134,6 +137,7 @@ in
     anki
     git gh
     nh
+	eww
 
     # terminal
     vim
@@ -185,9 +189,9 @@ in
       #statusLineNC = { ctermfg = "007"; ctermbg = "none"; };
     };
 
-    extraPlugins = [
-      pkgs.vimPlugins.nerdtree
-      pkgs.vimPlugins.vim-peekaboo
+    extraPlugins = with pkgs.vimPlugins; [
+      nerdtree
+      vim-peekaboo
     ];
 
     extraConfigVim = ''
