@@ -70,6 +70,12 @@
     };
   };
 
+  # EWW
+  programs.eww = {
+    enable = true;
+	configDir = ./eww;
+  };
+
   # Cursor theme
   home.pointerCursor = 
     let 
