@@ -12,7 +12,7 @@ in
   imports = [ 
     ./hardware-configuration.nix
     (import "${home-manager}/nixos")
-	(import nixvim).nixosModules.nixvim
+    (import nixvim).nixosModules.nixvim
   ];
 
   # Bootloader.
@@ -39,13 +39,13 @@ in
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "en_US.UTF-8";
     LC_IDENTIFICATION = "en_US.UTF-8";
-    LC_MEASUREMENT = "en_US.UTF-8";
+    LC_MEASUREMENT = "en_GB.UTF-8";
     LC_MONETARY = "en_US.UTF-8";
     LC_NAME = "en_US.UTF-8";
-    LC_NUMERIC = "en_US.UTF-8";
-    LC_PAPER = "en_US.UTF-8";
+    LC_NUMERIC = "en_GB.UTF-8";
+    LC_PAPER = "en_GB.UTF-8";
     LC_TELEPHONE = "en_US.UTF-8";
-    LC_TIME = "en_US.UTF-8";
+    LC_TIME = "en_CA.UTF-8";
   };
 
   # Enable the X11 windowing system.
@@ -195,10 +195,14 @@ in
       " Enable line numbers
       set number
 
+      " Show whitespace
+      set list listchars+=space:.
+
       " Tabs and indentation
-      "set noexpandtab " expandtab makes <Tab> insert spaces
+      set noexpandtab " expandtab for spaces
       set tabstop=4 " width of tab
-      set shiftwidth=4 smarttab " width of indent
+      "set softtabstop=4 " width of <Tab>
+      set shiftwidth=4 " width of indent
       set smartindent
 
       " Wrap behaviour
@@ -232,6 +236,8 @@ in
       "autocmd BufWinEnter * NERDTreeMirror
     '';
   };
+
+  nix.settings.experimental-features = [ "nix-command" ];
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
