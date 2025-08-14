@@ -121,23 +121,21 @@ in
       set -g default-terminal xterm-256color
 
       # Statusbar
-      # 1  0 zsh * 
-      #  /home/me/  2025-08-14 20:02 
       set -g status-position bottom
       set -g status-justify left
       set -g status-style 'fg=colour2 bg=colour0'
       set -g status-left-style 'fg=colour0 #{?client_prefix,bg=colour3,bg=colour2}'
-      set -g status-left ' #{session_name} #{?client_prefix,* ,}#[bg=colour0]'
+      set -g status-left ' #{session_name} #{?client_prefix,* #[fg=colour3],#[fg=colour2]}#[bg=colour0]#[bg=colour0]'
       set -g status-right-style 'fg=colour0 #{?client_prefix,bg=colour3,bg=colour2}'
       set -g status-right '#[bg=colour8] #{pane_current_path}/ #[fg=colour8 #{?client_prefix,bg=colour3,bg=colour2}]#[default] %Y-%m-%d %H:%M '
       set -g status-right-length 50
       set -g status-left-length 10
 
       setw -g window-status-current-style 'fg=colour0 bg=colour1'
-      setw -g window-status-current-format ' #I #W #F '
+      setw -g window-status-current-format ' #I #W #F #[fg=colour1,bg=colour0]'
 
       setw -g window-status-style 'fg=colour0 bg=colour8'
-      setw -g window-status-format ' #I #W #F '
+      setw -g window-status-format ' #I #W #F #[fg=colour8,bg=colour0]'
 
       setw -g window-status-separator "" 
 
