@@ -189,6 +189,7 @@ in
     extraPlugins = with pkgs.vimPlugins; [
       nerdtree
       vim-peekaboo
+      indent-o-matic
     ];
 
     extraConfigVim = ''
@@ -199,6 +200,7 @@ in
       set list listchars+=space:.
 
       " Tabs and indentation
+      " NOTE: indent-o-matic overrides these
       set noexpandtab " expandtab for spaces
       set tabstop=4 " width of tab
       "set softtabstop=4 " width of <Tab>
