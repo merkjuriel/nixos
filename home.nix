@@ -51,7 +51,7 @@ in
 
     localVariables = {
       ENABLE_CORRECTION = "true";
-      EDITOR = "vim";
+      EDITOR = "nvim";
       PROMPT = ''
          
         %F{002}┌─(%F{001}%B%n@%m%b%F{002})─[%f%B%~%b%F{002}]
@@ -121,6 +121,8 @@ in
       set -g default-terminal xterm-256color
 
       # Statusbar
+      # 1  0 zsh * 
+      #  /home/me/  2025-08-14 20:02 
       set -g status-position bottom
       set -g status-justify left
       set -g status-style 'fg=colour2 bg=colour0'
@@ -137,12 +139,17 @@ in
       setw -g window-status-style 'fg=colour0 bg=colour8'
       setw -g window-status-format ' #I #W #F '
 
-      setw -g window-status-separator \'\' 
+      setw -g window-status-separator "" 
 
       setw -g window-status-bell-style 'fg=colour2 bg=colour1'
 
       # Initialize TMUX plugin manager (keep this line at the very bottom of tmux.conf)
       run '~/.tmux/plugins/tpm/tpm'
+
+      # New windows inherit directory
+      bind '"' split-window -c "#{pane_current_path}"
+      bind % split-window -h -c "#{pane_current_path}"
+      bind c new-window -c "#{pane_current_path}"
     '';
   };
 
