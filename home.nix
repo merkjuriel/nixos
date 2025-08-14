@@ -153,6 +153,8 @@ in
 
     desktop.mouseActions.verticalScroll = "switchVirtualDesktop";
 
+    input.keyboard.options = [ "compose:ralt" ];
+
     kwin.virtualDesktops.names = [
       "Home" "School" "Projects" "misc"
     ];
