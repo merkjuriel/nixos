@@ -240,6 +240,74 @@ in
     '';
   };
 
+  programs.tmux = {
+    enable = true;
+    extraConfig = ''
+      # List of plugins
+      set -g @plugin 'tmux-plugins/tpm'
+      set -g @plugin 'tmux-plugins/tmux-sensible'
+
+      # Allow mouse
+      set -g mouse on
+
+      # Force true color
+      set-option -sa terminal-overrides ",xterm*:Tc"
+
+      # Set default TERM
+      set -g default-terminal xterm-256color
+
+      # Statusbar
+      set -g status-position bottom
+      set -g status-justify left
+      set -g status-style 'fg=colour2 bg=colour0'
+      set -g status-left-style 'fg=colour0 #{?client_prefix,bg=colour3,bg=colour2}'
+      set -g status-left ' #{session_name} #{?client_prefix,* #[fg=colour3],#[fg=colour2]}#[bg=colour0]#[bg=colour0]'
+      set -g status-right-style 'fg=colour0 #{?client_prefix,bg=colour3,bg=colour2}'
+      set -g status-right '#[bg=colour8] #{pane_current_path}/ #[fg=colour8 #{?client_prefix,bg=colour3,bg=colour2}]#[default] %Y-%m-%d %H:%M '
+      set -g status-right-length 50
+      set -g status-left-length 10
+
+      setw -g window-status-current-style 'fg=colour0 bg=colour1'
+      setw -g window-status-current-format ' #I #W #F #[fg=colour1,bg=colour0]'
+
+      setw -g window-status-style 'fg=colour0 bg=colour8'
+      setw -g window-status-format ' #I #W #F #[fg=colour8,bg=colour0]'
+
+      setw -g window-status-separator "" 
+
+      setw -g window-status-bell-style 'fg=colour2 bg=colour1'
+
+      # New windows inherit directory
+      bind '"' split-window -c "#{pane_current_path}"
+      bind % split-window -h -c "#{pane_current_path}"
+      bind c new-window -c "#{pane_current_path}"
+
+      # Initialize TMUX plugin manager (keep this line at the very bottom of tmux.conf)
+      run '~/.tmux/plugins/tpm/tpm'
+    '';
+  };
+
+  # Make a tmux session at startup, for /etc/nixos
+  systemd.user.services.tmux-configuration-nix = {
+    description = "Run a tmux session for /etc/nixos";
+    script = ''
+      # new detached session
+      tmux new -d -s "nixos" -c "/etc/nixos";
+      # window 1
+      tmux rename-window "configuration.nix";
+      tmux send "$EDITOR configuration.nix" ENTER;
+      tmux send-keys ":NERDTree" ENTER;
+      # window 2
+      tmux new-window -n "nixos-rebuild" -c "/etc/nixos";
+      tmux split-window -h -c "/etc/nixos";
+      # window 3
+      tmux new-window -n "git" -c "/etc/nixos";
+      tmux split-window -h -c "/etc/nixos";
+    '';
+    # Start after login
+    wantedBy = [ "multi-user.target" ];
+  };
+
   nix.settings.experimental-features = [ "nix-command" ];
 
   # Some programs need SUID wrappers, can be configured further or are
