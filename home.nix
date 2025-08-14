@@ -6,7 +6,7 @@ in
 {
   imports = [
     #<plasma-manager/modules>
-	(import "${plasma-manager}/modules")
+    (import "${plasma-manager}/modules")
   ];
 
   # Home Manager needs a bit of information about you and the
@@ -78,7 +78,7 @@ in
   # EWW
   programs.eww = {
     enable = true;
-	configDir = ./eww;
+    configDir = ./eww;
   };
 
   # Cursor theme
@@ -114,10 +114,13 @@ in
       # Allow mouse
       set -g mouse on
 
-      # force true color
+      # Force true color
       set-option -sa terminal-overrides ",xterm*:Tc"
 
-      # statusbar
+      # Set default TERM
+      set -g default-terminal xterm-256color
+
+      # Statusbar
       set -g status-position bottom
       set -g status-justify left
       set -g status-style 'fg=colour2 bg=colour0'
@@ -141,6 +144,50 @@ in
       # Initialize TMUX plugin manager (keep this line at the very bottom of tmux.conf)
       run '~/.tmux/plugins/tpm/tpm'
     '';
+  };
+
+  programs.plasma = {
+    enable = true;
+
+    workspace.colorScheme = "BreezeDark";
+
+    desktop.mouseActions.verticalScroll = "switchVirtualDesktop";
+
+    kwin.virtualDesktops.names = [
+      "Home" "School" "Projects" "misc"
+    ];
+
+    kwin.effects = {
+      desktopSwitching.animation = "slide";
+      dimAdminMode.enable = true;
+      dimInactive.enable = true;
+      minimization.animation = "squash";
+      slideBack.enable = true;
+      windowOpenClose.animation = "glide";
+      wobblyWindows.enable = true;
+    };
+
+    fonts = {
+      fixedWidth = {
+        family = "Iosevka";
+        pointSize = 11;
+      };
+    };
+  };
+
+  programs.librewolf = {
+    enable = true;
+
+    settings = {
+      "middlemouse.paste" = false;
+      "general.autoScroll" = true;
+      "identity.fxaccounts.enabled" = true;
+      "privacy.resistFingerprinting" = false;
+    };
+
+    # TODO: custom search engine
+    # https://duckduckgo.com/\?kbj\=1\&k1\=-1\&kaj\=m\&kak\=-1\&kax\=-1\&kaq\=-1\&kap\=-1\&kao\=-1\&kau\=-1\&kbg\=-1\&kbe\=0
+
   };
 
   programs.vscode = {
