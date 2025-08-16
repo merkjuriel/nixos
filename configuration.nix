@@ -287,25 +287,37 @@ in
     '';
   };
 
-  # Make a tmux session at startup, for /etc/nixos
-  systemd.user.services.tmux-configuration-nix = {
-    description = "Run a tmux session for /etc/nixos";
-    script = ''
-      # new detached session
-      tmux new -d -s "nixos" -c "/etc/nixos";
-      # window 1
-      tmux rename-window "configuration.nix";
-      tmux send "$EDITOR configuration.nix" ENTER;
-      tmux send-keys ":NERDTree" ENTER;
-      # window 2
-      tmux new-window -n "nixos-rebuild" -c "/etc/nixos";
-      tmux split-window -h -c "/etc/nixos";
-      # window 3
-      tmux new-window -n "git" -c "/etc/nixos";
-      tmux split-window -h -c "/etc/nixos";
-    '';
-    # Start after login
-    wantedBy = [ "multi-user.target" ];
+  systemd.services = {
+    # Start a tmux session on login
+    tmux-config-nix = {
+      enable = true;
+      description = "tmux session for nix configs";
+      path = [ pkgs.tmux ];
+
+      serviceConfig = {
+        User = "me";
+      };
+
+      script = ''
+        # new detached session
+        tmux new -d -s "nixos" -c "/etc/nixos";
+        # window 1
+        tmux rename-window "configuration.nix";
+        tmux send "$EDITOR configuration.nix" ENTER;
+        tmux send-keys ":NERDTree" ENTER;
+        # window 2
+        tmux new-window -n "nixos-rebuild" -c "/etc/nixos";
+        tmux split-window -h -c "/etc/nixos";
+        # window 3
+        tmux new-window -n "git" -c "/etc/nixos";
+        tmux split-window -h -c "/etc/nixos";
+        # move to first window
+        tmux select-window -t :=0;
+      '';
+
+      # Start after login
+      wantedBy = [ "default.target" ];
+    };
   };
 
   nix.settings.experimental-features = [ "nix-command" ];
