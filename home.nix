@@ -157,4 +157,42 @@ in
       # extensions
     ];
   };
+
+  systemd.user.services = {
+    # Start a tmux session on login
+    tmux-config-nix = {
+      Unit = {
+        Description = "tmux session for nix configs";
+      };
+
+      Install = {
+        # Start after login
+        WantedBy = [ "default.target" ]; 
+      };
+
+      Service = {
+        # Add tmux to environment
+        Environment = "PATH=$PATH:${lib.getExe pkgs.tmux}";
+        # Creates a script inline!
+        ExecStart = "${pkgs.writeShellScript "tmux-config-nix" ''
+          # new detached session
+          tmux new -d -s "nixos" -c "/etc/nixos";
+          # window 1
+          tmux rename-window "configuration.nix";
+          tmux send "$EDITOR configuration.nix" ENTER;
+          tmux send-keys ":NERDTree" ENTER;
+          # window 2
+          tmux new-window -n "nixos-rebuild" -c "/etc/nixos";
+          tmux split-window -h -c "/etc/nixos";
+          # window 3
+          tmux new-window -n "git" -c "/etc/nixos";
+          tmux split-window -h -c "/etc/nixos";
+          # move to first window
+          tmux select-window -t :=0;
+        ''}";
+      };
+
+    };
+  };
+
 }
