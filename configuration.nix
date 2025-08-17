@@ -250,6 +250,9 @@ in
       # Allow mouse
       set -g mouse on
 
+      # Use vi copy mode
+      setw -g mode-keys vi
+
       # Force true color
       set-option -sa terminal-overrides ",xterm*:Tc"
 

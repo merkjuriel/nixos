@@ -160,45 +160,40 @@ in
   systemd.user.services = {
     # Start a tmux session on login
     tmux-config-nix = {
-      Unit = {
-        Description = "tmux session for nix configs";
-      };
+      Unit.Description = "tmux session for nix configs";
 
       Service = {
         Type = "oneshot";
         RemainAfterExit = "yes";
 
-        Environment = "PATH=$PATH:${lib.makeBinPath [ 
+        /*Environment = "PATH=$PATH:${lib.makeBinPath [ 
           pkgs.tmux 
           osConfig.programs.nixvim.build.package 
-        ]}";
+        ]}";*/
 
         ExecStart = "${pkgs.writeShellScript "tmux-config-nix" ''
           # new detached session
-          tmux new -d -s "nixos" -c "/etc/nixos";
-          echo "new session made!";
+          ${lib.makeBinPath[pkgs.tmux]}/tmux new -d -s "nixos" -c "/etc/nixos";
           # window 1
-          tmux rename-window "configuration.nix";
-          tmux send "nvim configuration.nix" ENTER;
-          tmux send-keys ":NERDTree" ENTER;
+          ${lib.makeBinPath[pkgs.tmux]}/tmux rename-window "configuration.nix";
+          ${lib.makeBinPath[pkgs.tmux]}/tmux send "nvim configuration.nix" ENTER;
+          ${lib.makeBinPath[pkgs.tmux]}/tmux send-keys ":NERDTree" ENTER;
           # window 2
-          tmux new-window -n "nixos-rebuild" -c "/etc/nixos";
-          tmux split-window -h -c "/etc/nixos";
+          ${lib.makeBinPath[pkgs.tmux]}/tmux new-window -n "nixos-rebuild" -c "/etc/nixos";
+          ${lib.makeBinPath[pkgs.tmux]}/tmux split-window -h -c "/etc/nixos";
           # window 3
-          tmux new-window -n "git" -c "/etc/nixos";
-          tmux split-window -h -c "/etc/nixos";
+          ${lib.makeBinPath[pkgs.tmux]}/tmux new-window -n "git" -c "/etc/nixos";
+          ${lib.makeBinPath[pkgs.tmux]}/tmux split-window -h -c "/etc/nixos";
           # move to first window
-          tmux select-window -t :=0;
+          ${lib.makeBinPath[pkgs.tmux]}/tmux select-window -t :=0;
         ''}";
 
         ExecStop = "${pkgs.writeShellScript "tmux-config-nix-stop" ''
-          tmux kill-session -t "nixos"
+          ${lib.makeBinPath[pkgs.tmux]}/tmux kill-session -t "nixos"
         ''}";
       };
 
-      Install = {
-        WantedBy = [ "default.target" ]; # Start after login
-      };
+      Install.WantedBy = [ "default.target" ]; # Start after login
     };
   };
 
