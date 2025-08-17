@@ -166,11 +166,6 @@ in
         Type = "oneshot";
         RemainAfterExit = "yes";
 
-        /*Environment = "PATH=$PATH:${lib.makeBinPath [ 
-          pkgs.tmux 
-          osConfig.programs.nixvim.build.package 
-        ]}";*/
-
         ExecStart = "${pkgs.writeShellScript "tmux-config-nix" ''
           # new detached session
           ${lib.makeBinPath[pkgs.tmux]}/tmux new -d -s "nixos" -c "/etc/nixos";
