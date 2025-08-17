@@ -172,7 +172,7 @@ in
           # window 1
           ${lib.makeBinPath[pkgs.tmux]}/tmux rename-window "configuration.nix";
           ${lib.makeBinPath[pkgs.tmux]}/tmux send "nvim configuration.nix" ENTER;
-          ${lib.makeBinPath[pkgs.tmux]}/tmux send-keys ":NERDTree" ENTER;
+          ${lib.makeBinPath[pkgs.tmux]}/tmux send ":NERDTree" ENTER;
           # window 2
           ${lib.makeBinPath[pkgs.tmux]}/tmux new-window -n "nixos-rebuild" -c "/etc/nixos";
           ${lib.makeBinPath[pkgs.tmux]}/tmux split-window -h -c "/etc/nixos";
