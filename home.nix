@@ -1,11 +1,10 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, osConfig, ... }:
 
 let
   plasma-manager = builtins.fetchTarball https://github.com/nix-community/plasma-manager/archive/trunk.tar.gz;
 in
 {
   imports = [
-    #<plasma-manager/modules>
     (import "${plasma-manager}/modules")
   ];
 
@@ -165,21 +164,22 @@ in
         Description = "tmux session for nix configs";
       };
 
-      Install = {
-        # Start after login
-        WantedBy = [ "default.target" ]; 
-      };
-
       Service = {
-        # Add tmux to environment
-        Environment = "PATH=$PATH:${lib.getExe pkgs.tmux}";
-        # Creates a script inline!
+        Type = "oneshot";
+        RemainAfterExit = "yes";
+
+        Environment = "PATH=$PATH:${lib.makeBinPath [ 
+          pkgs.tmux 
+          osConfig.programs.nixvim.build.package 
+        ]}";
+
         ExecStart = "${pkgs.writeShellScript "tmux-config-nix" ''
           # new detached session
           tmux new -d -s "nixos" -c "/etc/nixos";
+          echo "new session made!";
           # window 1
           tmux rename-window "configuration.nix";
-          tmux send "$EDITOR configuration.nix" ENTER;
+          tmux send "nvim configuration.nix" ENTER;
           tmux send-keys ":NERDTree" ENTER;
           # window 2
           tmux new-window -n "nixos-rebuild" -c "/etc/nixos";
@@ -190,8 +190,15 @@ in
           # move to first window
           tmux select-window -t :=0;
         ''}";
+
+        ExecStop = "${pkgs.writeShellScript "tmux-config-nix-stop" ''
+          tmux kill-session -t "nixos"
+        ''}";
       };
 
+      Install = {
+        WantedBy = [ "default.target" ]; # Start after login
+      };
     };
   };
 
