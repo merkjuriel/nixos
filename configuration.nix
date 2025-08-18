@@ -133,21 +133,20 @@ in
     librewolf
     anki
     git gh
-    nh
     eww
     syncthing
     vlc
 
     # terminal
-    wget
+    wget lolcat eza glow
     neofetch
-    lolcat
-    eza
-    glow
     terminal-colors
-
+    nh
     # clipboards
     xclip wayclip
+
+    # unfree
+    obsidian
   ];
 
   # Fonts
