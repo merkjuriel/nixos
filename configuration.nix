@@ -217,24 +217,44 @@ in
     # Fix NERDTree being weird
     globals.NERDTreeMinimalMenu = 1;
 
-    extraConfigVim = ''
-      " Stop mouse use from being weird
-      augroup NO_CURSOR_MOVE_ON_FOCUS
-        au!
-        au FocusLost * let g:oldmouse=&mouse | set mouse=
-        au FocusGained * if exists('g:oldmouse') | let &mouse=g:oldmouse | unlet g:oldmouse | endif
-      augroup END
+    autoGroups = {
+      no_cursor_move_on_focus = { clear = true; };
+    };
 
+    autoCmd = [
+      # Don't move cursor on focus
+      {
+        command = "let g:oldmouse=&mouse | set mouse=";
+        event = [ "FocusLost" ];
+        pattern = [ "*" ];
+        group = "no_cursor_move_on_focus";
+      }
+      {
+        command = "if exists('g:oldmouse') | let &mouse=g:oldmouse | unlet g:oldmouse | endif";
+        event = [ "FocusGained" ];
+        pattern = [ "*" ];
+        group = "no_cursor_move_on_focus";
+      }
+
+      # Open NERDTree everywhere
+      /*{
+        command = "NERDTree";
+        event = [ "VimEnter" ];
+        pattern = [ "*" ];
+      }
+      {
+        command = "NERDTreeMirror";
+        event = [ "BufWinEnter" ];
+        pattern = [ "*" ];
+      }*/
+    ];
+
+    extraConfigVim = ''
       " Fix weird colors on tmux
       if !has('gui_running') && &term =~ '\%(screen\|tmux\)'
         let &t_8f = "\<Esc>[38;2;%lu;%lu;%lum"
         let &t_8b = "\<Esc>[48;2;%lu;%lu;%lum"
       endif
-
-      " Plugin config
-      " Open NERDTree everywhere
-      "autocmd VimEnter * NERDTree
-      "autocmd BufWinEnter * NERDTreeMirror
     '';
   };
 
