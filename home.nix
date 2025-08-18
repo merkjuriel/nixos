@@ -140,7 +140,6 @@ in
     defaultProfile = "Custom";
 
     customColorSchemes = {
-      catpuccin-macchiato 
       catpuccin-macchiato-edit = ./konsole/catppuccin-macchiato-edit.colorscheme;
     };
 
