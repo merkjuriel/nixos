@@ -163,8 +163,7 @@ in
       Unit.Description = "tmux session for nix configs";
 
       Service = {
-        Type = "oneshot";
-        RemainAfterExit = "yes";
+        Type = "forking";
 
         ExecStart = "${pkgs.writeShellScript "tmux-config-nix" ''
           # new detached session
