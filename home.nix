@@ -116,6 +116,9 @@ in
       "Home" "School" "Projects" "misc"
     ];
 
+    #TODO: centre snap zone for windows (Window Behaviour > Movement)
+    #TODO: disable slide desktop background (Virtual Desktops)
+
     kwin.effects = {
       desktopSwitching.animation = "slide";
       dimAdminMode.enable = true;
