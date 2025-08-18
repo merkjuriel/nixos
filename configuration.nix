@@ -136,9 +136,9 @@ in
     nh
     eww
     syncthing
+    vlc
 
     # terminal
-    vim
     wget
     neofetch
     lolcat
