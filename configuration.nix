@@ -169,7 +169,7 @@ in
 
     colorschemes.catppuccin = {
       enable = true;
-      settings.flavour = "mocha";
+      settings.flavour = "macchiato";
     };
     
     highlightOverride = {
@@ -178,12 +178,6 @@ in
       normalNC.ctermbg = "none";
       nonText.ctermbg = "none";
       nonTextNC.ctermbg = "none";
-
-      # Change colour of the split bar
-      #vertSplit = { ctermfg = "none"; ctermbg = "none"; };
-
-      #statusLine = { ctermfg = "007"; ctermbg = "none"; };
-      #statusLineNC = { ctermfg = "007"; ctermbg = "none"; };
     };
 
     extraPlugins = with pkgs.vimPlugins; [
