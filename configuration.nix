@@ -241,22 +241,21 @@ in
 
   programs.tmux = {
     enable = true;
-    extraConfig = ''
-      # List of plugins
-      set -g @plugin 'tmux-plugins/tpm'
-      set -g @plugin 'tmux-plugins/tmux-sensible'
 
+    terminal = "xterm-256color";
+    keyMode = "vi";
+    historyLimit = 10000;
+
+    plugins = [
+      pkgs.tmuxPlugins.sensible
+    ];
+
+    extraConfig = ''
       # Allow mouse
       set -g mouse on
 
-      # Use vi copy mode
-      setw -g mode-keys vi
-
       # Force true color
       set-option -sa terminal-overrides ",xterm*:Tc"
-
-      # Set default TERM
-      set -g default-terminal xterm-256color
 
       # Statusbar
       set -g status-position bottom
@@ -283,9 +282,6 @@ in
       bind '"' split-window -c "#{pane_current_path}"
       bind % split-window -h -c "#{pane_current_path}"
       bind c new-window -c "#{pane_current_path}"
-
-      # Initialize TMUX plugin manager (keep this line at the very bottom of tmux.conf)
-      run '~/.tmux/plugins/tpm/tpm'
     '';
   };
 
