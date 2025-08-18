@@ -186,29 +186,38 @@ in
       indent-o-matic
     ];
 
+    opts = {
+      # Enable line numbers
+      number = true;
+
+      # Show whitespace
+      list = true;
+      listchars = { space = "."; };
+
+      # Tabs and indentation
+      # (can be overriden by indent-o-matic)
+      expandtab = false;  # use tabs
+      tabstop = 4;        # width of tabs
+      #softtabstop = 4;    # width of <Tab>
+      shiftwidth = 4;     # width of indent
+      smartindent = true;
+
+      # Wrap behaviour
+      breakindent = true;
+      linebreak = true;
+      # Indent by 2 additional characters for wrapped lines
+      breakindentopt = {
+        min = 40;
+        shift = 3;
+        sbr = true;
+      };
+      showbreak = ">>";
+    };
+
+    # Fix NERDTree being weird
+    globals.NERDTreeMinimalMenu = 1;
+
     extraConfigVim = ''
-      " Enable line numbers
-      set number
-
-      " Show whitespace
-      set list listchars+=space:.
-
-      " Tabs and indentation
-      " NOTE: indent-o-matic overrides these
-      set noexpandtab " expandtab for spaces
-      set tabstop=4 " width of tab
-      "set softtabstop=4 " width of <Tab>
-      set shiftwidth=4 " width of indent
-      set smartindent
-
-      " Wrap behaviour
-      set breakindent
-      set linebreak
-
-      " Indent by 2 additional characters for wrapped lines
-      set breakindentopt=shift:3,min:40,sbr
-      set showbreak=>>  
-
       " Stop mouse use from being weird
       augroup NO_CURSOR_MOVE_ON_FOCUS
         au!
@@ -223,10 +232,6 @@ in
       endif
 
       " Plugin config
-
-      " Fix NERDTree being weird
-      let g:NERDTreeMinimalMenu=1
-      
       " Open NERDTree everywhere
       "autocmd VimEnter * NERDTree
       "autocmd BufWinEnter * NERDTreeMirror
