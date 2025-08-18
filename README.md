@@ -8,13 +8,11 @@ Some things need to be configured manually because I can't find the configuratio
 
 ### VLC
 
-- [ ] Enable Last.fm scrobbling
+- [ ] **Enable Last.fm scrobbling**\
       Preferences > Audio > Tracks > Submit played tracks stats to Last.fm
-
-- [ ] Ignore `.lrc` files
+- [ ] **Ignore `.lrc` files**\
       Tools > Preferences > Show settings: All > Playlist > Ignored extensions
-
-- [ ] Adjust equaliser
+- [ ] **Adjust equaliser**\
       Tools > Adjustments and Effects > Audio Effect > Equaliser
 
 Equaliser settings:
