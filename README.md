@@ -10,6 +10,7 @@ Some things need to be configured manually because I can't find the configuratio
 <summary><b>VLC</b></summary>
 
 - Preferences > Audio > Tracks > Submit played tracks stats to Last.fm
+- Tools > Preferences > Show settings: All > Playlist > Ignored extensions: lrc
 - Tools > Adjustments and Effects > Audio Effect > Equaliser
 
 Equaliser settings:
