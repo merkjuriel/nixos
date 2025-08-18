@@ -134,6 +134,27 @@ in
     };
   };
 
+  programs.konsole = {
+    enable = true;
+    
+    defaultProfile = "Custom";
+
+    customColorSchemes = {
+      catpuccin-macchiato 
+      catpuccin-macchiato-edit = ./konsole/catppuccin-macchiato-edit.colorscheme;
+    };
+
+    profiles.custom = {
+      name = "Custom";
+      colorScheme = "catpuccin-macchiato-edit"; 
+
+      font = {
+        name = "Iosevka";
+        size = 11;
+      };
+    };
+  };
+
   programs.librewolf = {
     enable = true;
 
