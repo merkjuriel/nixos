@@ -137,7 +137,7 @@ in
     };
 
     kscreenlocker = {
-      timeout = 10;
+      timeout = 30; # minutes
     };
 
     session = {
