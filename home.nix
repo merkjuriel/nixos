@@ -106,6 +106,13 @@ in
   programs.plasma = {
     enable = true;
 
+    fonts = {
+      fixedWidth = {
+        family = "Iosevka";
+        pointSize = 11;
+      };
+    };
+
     workspace.colorScheme = "BreezeDark";
 
     desktop.mouseActions.verticalScroll = "switchVirtualDesktop";
@@ -129,11 +136,95 @@ in
       wobblyWindows.enable = true;
     };
 
-    fonts = {
-      fixedWidth = {
-        family = "Iosevka";
-        pointSize = 11;
+    kscreenlocker = {
+      timeout = 10;
+    };
+
+    session = {
+      general.askForConfirmationOnLogout = true;
+      sessionRestore.restoreOpenApplicationsOnLogin = "startWithEmptySession";
+    };
+
+    powerdevil = {
+      batteryLevels = {
+        criticalAction = "hibernate";
+        criticalLevel = 10;
+        lowLevel = 50;
       };
+
+      # Behaviour on AC power (i.e. plugged in)
+      AC = {
+        autoSuspend = {
+          action = "sleep";
+          idleTimeout = 3600; # 60 minutes
+        };
+        dimDisplay = {
+          enable = true;
+          idleTimeout = 1680; # 28 minutes
+        };
+        turnOffDisplay = {
+          idleTimeout = 1800; # 30 minutes
+          idleTimeoutWhenLocked = 120; # 2 minutes
+        };
+        
+        whenLaptopLidClosed = "sleep";
+        # When enabled, lid action is inhibited when external monitor is connected
+        inhibitLidActionWhenExternalMonitorConnected = false;
+
+        powerButtonAction = "showLogoutScreen";
+        powerProfile = "balanced";
+        whenSleepingEnter = "hybridSleep";
+      };
+
+      # Behaviour on battery (i.e. discharging)
+      battery = {
+        autoSuspend = {
+          action = "sleep";
+          idleTimeout = 600; # 10 minutes
+        };
+        dimDisplay = {
+          enable = true;
+          idleTimeout = 300; # 5 minutes
+        };
+        turnOffDisplay = {
+          idleTimeout = 480; # 8 minutes
+          idleTimeoutWhenLocked = 120; # 2 minutes
+        };
+
+        whenLaptopLidClosed = "sleep";
+        inhibitLidActionWhenExternalMonitorConnected = false;
+
+        powerButtonAction = "showLogoutScreen";
+        powerProfile = "powerSaving";
+        whenSleepingEnter = "hybridSleep";
+      };
+
+      # Behaviour on low battery
+      lowBattery = {
+        autoSuspend = {
+          action = "hibernate";
+          idleTimeout = 600; # 10 minutes
+        };
+        dimDisplay = {
+          enable = true;
+          idleTimeout = 180; # 3 minutes
+        };
+        turnOffDisplay = {
+          idleTimeout = 300; # 5 minutes
+          idleTimeoutWhenLocked = 60; # 1 minute
+        };
+
+        whenLaptopLidClosed = "hibernate";
+        inhibitLidActionWhenExternalMonitorConnected = false;
+
+        displayBrightness = 30;
+        powerButtonAction = "showLogoutScreen";
+        powerProfile = "powerSaving";
+        whenSleepingEnter = "standbyThenHibernate";
+      };
+
+      general.pausePlayersOnSuspend = true;
+
     };
   };
 
