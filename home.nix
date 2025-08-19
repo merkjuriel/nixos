@@ -123,8 +123,8 @@ in
       "Home" "School" "Projects" "misc"
     ];
 
-    #TODO: centre snap zone for windows (Window Behaviour > Movement)
-    #TODO: disable slide desktop background (Virtual Desktops)
+    # TODO: centre snap zone for windows (Window Behaviour > Movement)
+    # TODO: disable slide desktop background (Virtual Desktops)
 
     kwin.effects = {
       desktopSwitching.animation = "slide";
@@ -246,7 +246,7 @@ in
         size = 11;
       };
 
-      #TODO: Enable "Use line characters contained in font" declaratively.
+      # TODO: Enable "Use line characters contained in font" declaratively.
     };
   };
 
@@ -260,7 +260,7 @@ in
       "privacy.resistFingerprinting" = false;
     };
 
-    #TODO: custom search engine
+    # TODO: custom search engine
     # https://duckduckgo.com/\?kbj\=1\&k1\=-1\&kaj\=m\&kak\=-1\&kax\=-1\&kaq\=-1\&kap\=-1\&kao\=-1\&kau\=-1\&kbg\=-1\&kbe\=0
 
   };
