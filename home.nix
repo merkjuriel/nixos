@@ -98,6 +98,7 @@
         "sha256-Ps+IKPwQoRwO9Mqxwc/1nHhdBT2R25IoeHLKe48uHB8="
         "Bibata-Rainbow-Modern";
 
+  # KDE Plasma
   programs.plasma = {
     enable = true;
 
@@ -243,6 +244,11 @@
 
       # TODO: Enable "Use line characters contained in font" declaratively.
     };
+  };
+
+  programs.niri = {
+    enable = true;
+    package = pkgs.niri-stable;
   };
 
 
