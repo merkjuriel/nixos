@@ -4,24 +4,11 @@
 
 { config, pkgs, lib, ... }:
 
-let
-  #home-manager = builtins.fetchTarball https://github.com/nix-community/home-manager/archive/release-25.05.tar.gz;
-  #nixvim = builtins.fetchTarball https://github.com/nix-community/nixvim/archive/nixos-25.05.tar.gz;
-in 
 {
-  imports = [ 
-    #./hardware-configuration.nix
-    #(import "${home-manager}/nixos")
-    #(import nixvim).nixosModules.nixvim
-  ];
+  # -- GENERAL SETTINGS --
 
-  # Bootloader.
-  boot.loader.systemd-boot.enable = true;
-  boot.loader.efi.canTouchEfiVariables = true;
-
-
-  networking.hostName = "nixos"; # Define your hostname.
-  # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
+  # Enables wireless support via wpa_supplicant.
+  # networking.wireless.enable = true;  
 
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
@@ -35,7 +22,6 @@ in
 
   # Select internationalisation properties.
   i18n.defaultLocale = "en_US.UTF-8";
-
   i18n.extraLocaleSettings = {
     LC_ADDRESS = "en_US.UTF-8";
     LC_IDENTIFICATION = "en_US.UTF-8";
@@ -47,6 +33,9 @@ in
     LC_TELEPHONE = "en_US.UTF-8";
     LC_TIME = "en_CA.UTF-8";
   };
+
+
+  # -- SERVICES --
 
   # Enable the X11 windowing system.
   # You can disable this if you're only using the Wayland session.
@@ -87,6 +76,31 @@ in
   # Enable touchpad support (enabled default in most desktopManager).
   # services.xserver.libinput.enable = true;
 
+  # Some programs need SUID wrappers, can be configured further or are
+  # started in user sessions.
+  # programs.mtr.enable = true;
+  # programs.gnupg.agent = {
+  #   enable = true;
+  #   enableSSHSupport = true;
+  # };
+
+  # List services that you want to enable:
+
+  # Enable the OpenSSH daemon.
+  # services.openssh.enable = true;
+
+  # Open ports in the firewall.
+  # networking.firewall.allowedTCPPorts = [ ... ];
+  # networking.firewall.allowedUDPPorts = [ ... ];
+  # Or disable the firewall altogether.
+  # networking.firewall.enable = false;
+
+
+  # -- NIX SETTINGS --
+  
+  # Enable some experimental features
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
   # Optimise nix store
   nix.optimise.automatic = true;
   # Automatic garbage collection
@@ -96,33 +110,8 @@ in
     options = "--delete-older-than 30d";
   };
 
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.me = {
-    isNormalUser = true;
-    description = "me";
-    extraGroups = [ "networkmanager" "wheel" ];
-    packages = with pkgs; [
-      kdePackages.kate
-    ];
-  };
 
-  # Home manager for user
-  /*home-manager.users.me = { pkgs, ... }: {
-    # The state version is required and should stay at the version you
-    # originally installed.
-    home.stateVersion = "25.05";
-
-    imports = [ ./home.nix ];
-  };*/
-
-  # Install firefox.
-  #programs.firefox.enable = true;
-
-  # Install zsh
-  programs.zsh.enable = true;
-  users.defaultUserShell = pkgs.zsh;
-  # Autocompletion for system packages
-  environment.pathsToLink = [ "/share/zsh" ];
+  # -- PACKAGES --
 
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
@@ -132,6 +121,7 @@ in
   environment.systemPackages = with pkgs; [
     # general
     anki
+    kdePackages.kate
     librewolf lunatask
     syncthing
     vlc
@@ -165,6 +155,16 @@ in
       };
     };
   };
+
+
+  # -- EXTRA CONFIGURATION --
+
+  # Install zsh
+  programs.zsh.enable = true;
+  users.defaultUserShell = pkgs.zsh;
+  # Autocompletion for system packages
+  environment.pathsToLink = [ "/share/zsh" ];
+
 
   programs.nixvim = {
     enable = true;
@@ -305,34 +305,5 @@ in
       bind c new-window -c "#{pane_current_path}"
     '';
   };
-
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
-
-  # Some programs need SUID wrappers, can be configured further or are
-  # started in user sessions.
-  # programs.mtr.enable = true;
-  # programs.gnupg.agent = {
-  #   enable = true;
-  #   enableSSHSupport = true;
-  # };
-
-  # List services that you want to enable:
-
-  # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
-
-  # Open ports in the firewall.
-  # networking.firewall.allowedTCPPorts = [ ... ];
-  # networking.firewall.allowedUDPPorts = [ ... ];
-  # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
-
-  # This value determines the NixOS release from which the default
-  # settings for stateful data, like file locations and database versions
-  # on your system were taken. It‘s perfectly fine and recommended to leave
-  # this value at the release version of the first install of this system.
-  # Before changing this value read the documentation for this option
-  # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-  system.stateVersion = "25.05"; # Did you read the comment?
 
 }

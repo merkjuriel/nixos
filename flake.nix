@@ -3,30 +3,19 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-25.05";
-
-    home-manager = {
-      url = "github:nix-community/home-manager/release-25.05";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    plasma-manager = {
-      url = "github:nix-community/plasma-manager";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
-    };
-    nixvim = {
-      url = "github:nix-community/nixvim/nixos-25.05";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    home-manager.url = "github:nix-community/home-manager/release-25.05";
+    plasma-manager.url = "github:nix-community/plasma-manager";
+    nixvim.url = "github:nix-community/nixvim/nixos-25.05";
   };
 
   outputs = 
-    { self, nixpkgs, home-manager, plasma-manager, nixvim, ... }@inputs: 
+    { self, nixpkgs, home-manager, ... }@inputs: 
     let
+      hostname = "nixos";
       username = "me";
     in
     {
-      # Hostname is "nixos"
-      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
+      nixosConfigurations."${hostname}" = nixpkgs.lib.nixosSystem {
         system = "x86-64-linux";
         specialArgs = inputs;
         modules = [ 
@@ -35,29 +24,49 @@
           ./hardware-configuration.nix
 
           # Import some modules
-          nixvim.nixosModules.nixvim
+          inputs.nixvim.nixosModules.nixvim
 
-          # You can add some system config here as well
-          # as an attribute set { ... }
+          # Extra configuration
           {
-            system.stateVersion = "25.05";
+            # Bootloader.
+            boot.loader.systemd-boot.enable = true;
+            boot.loader.efi.canTouchEfiVariables = true;
+
+            # Define your hostname
+            networking.hostName = hostname; 
+
+            # Define a user account. Don't forget to set a password with 'passwd'.
+            users.users."${username}" = {
+              isNormalUser = true;
+              extraGroups = [ "networkmanager" "wheel" ];
+            };
+
             imports = [
               home-manager.nixosModules.home-manager
             ];
 
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.sharedModules = [
-              plasma-manager.homeManagerModules.plasma-manager
-            ];
-            #home-manager.users."${username}" = import ./home.nix;
-            home-manager.users."${username}" = { pkgs, ... }: {
-              # The state version is required and should stay at the version you
-              # originally installed.
-              home.stateVersion = "25.05";
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              sharedModules = [
+                inputs.plasma-manager.homeManagerModules.plasma-manager
+              ];
 
-              imports = [ ./home.nix ];
+              # Basic home manager configuration
+              users."${username}" = {
+                imports = [ ./home.nix ];
+                home.username = username;
+                home.homeDirectory = "/home/${username}";
+              };
             };
+
+            # This value determines the NixOS release from which the default
+            # settings for stateful data, like file locations and database versions
+            # on your system were taken. It‘s perfectly fine and recommended to leave
+            # this value at the release version of the first install of this system.
+            # Before changing this value read the documentation for this option
+            # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
+            system.stateVersion = "25.05"; # Did you read the comment?
           }
         ];
       };

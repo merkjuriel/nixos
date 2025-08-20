@@ -1,17 +1,7 @@
 { config, pkgs, lib, ... }:
 
-let
-  #plasma-manager = builtins.fetchTarball https://github.com/nix-community/plasma-manager/archive/trunk.tar.gz;
-in
 {
-  imports = [
-    #(import "${plasma-manager}/modules")
-  ];
-
-  # Home Manager needs a bit of information about you and the
-  # paths it should manage.
-  home.username = "me";
-  home.homeDirectory = "/home/me";
+  # -- GENERAL SETTINGS --
 
   # This value determines the Home Manager release that your
   # configuration is compatible with. This helps avoid breakage
@@ -25,6 +15,9 @@ in
 
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
+
+
+  # -- EXTRA CONFIGURATION: CLI --
 
   programs.zsh = {
     enable = true;
@@ -73,6 +66,8 @@ in
       safe = { directory = "/etc/nixos"; };
     };
   };
+
+  # -- EXTRA CONFIGURATION: GUI --
 
   # EWW
   programs.eww = {
@@ -250,6 +245,9 @@ in
     };
   };
 
+
+  # -- EXTRA CONFIGURATION: OTHER --
+
   programs.librewolf = {
     enable = true;
 
@@ -272,6 +270,9 @@ in
       # extensions
     ];
   };
+
+
+  # -- SERVICES --
 
   systemd.user.services = {
     # Start a tmux session on login
