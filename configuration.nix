@@ -130,17 +130,19 @@ in
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-    librewolf
+    # general
     anki
-    git gh
-    eww
+    librewolf lunatask
     syncthing
     vlc
 
+    # RICE
+    eww
+
     # terminal
+    git gh
     wget lolcat eza glow
-    neofetch
-    terminal-colors
+    neofetch terminal-colors
     nh
     # clipboards
     xclip wayclip
