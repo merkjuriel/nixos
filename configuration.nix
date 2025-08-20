@@ -165,7 +165,6 @@
   # Autocompletion for system packages
   environment.pathsToLink = [ "/share/zsh" ];
 
-
   programs.nixvim = {
     enable = true;
 
