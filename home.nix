@@ -1,11 +1,11 @@
-{ config, pkgs, lib, osConfig, ... }:
+{ config, pkgs, lib, ... }:
 
 let
-  plasma-manager = builtins.fetchTarball https://github.com/nix-community/plasma-manager/archive/trunk.tar.gz;
+  #plasma-manager = builtins.fetchTarball https://github.com/nix-community/plasma-manager/archive/trunk.tar.gz;
 in
 {
   imports = [
-    (import "${plasma-manager}/modules")
+    #(import "${plasma-manager}/modules")
   ];
 
   # Home Manager needs a bit of information about you and the

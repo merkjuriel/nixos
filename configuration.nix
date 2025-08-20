@@ -5,14 +5,14 @@
 { config, pkgs, lib, ... }:
 
 let
-  home-manager = builtins.fetchTarball https://github.com/nix-community/home-manager/archive/release-25.05.tar.gz;
-  nixvim = builtins.fetchTarball https://github.com/nix-community/nixvim/archive/nixos-25.05.tar.gz;
+  #home-manager = builtins.fetchTarball https://github.com/nix-community/home-manager/archive/release-25.05.tar.gz;
+  #nixvim = builtins.fetchTarball https://github.com/nix-community/nixvim/archive/nixos-25.05.tar.gz;
 in 
 {
   imports = [ 
-    ./hardware-configuration.nix
-    (import "${home-manager}/nixos")
-    (import nixvim).nixosModules.nixvim
+    #./hardware-configuration.nix
+    #(import "${home-manager}/nixos")
+    #(import nixvim).nixosModules.nixvim
   ];
 
   # Bootloader.
@@ -107,13 +107,13 @@ in
   };
 
   # Home manager for user
-  home-manager.users.me = { pkgs, ... }: {
+  /*home-manager.users.me = { pkgs, ... }: {
     # The state version is required and should stay at the version you
     # originally installed.
     home.stateVersion = "25.05";
 
     imports = [ ./home.nix ];
-  };
+  };*/
 
   # Install firefox.
   #programs.firefox.enable = true;
@@ -306,7 +306,7 @@ in
     '';
   };
 
-  nix.settings.experimental-features = [ "nix-command" ];
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
