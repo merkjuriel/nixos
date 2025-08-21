@@ -16,6 +16,11 @@
   # Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
 
+  # Set environment variables for user
+  home.sessionVariables = {
+    TMUX_TMPDIR = "/tmp/tmux-100/";
+  };
+
 
   # -- EXTRA CONFIGURATION: CLI --
 
@@ -288,26 +293,32 @@
       Service = {
         Type = "forking";
 
-        ExecStart = "${pkgs.writeShellScript "tmux-config-nix" ''
-          # new detached session
-          ${lib.makeBinPath[pkgs.tmux]}/tmux new -d -s "nixos" -c "/etc/nixos";
-          # window 1
-          ${lib.makeBinPath[pkgs.tmux]}/tmux rename-window "configuration.nix";
-          ${lib.makeBinPath[pkgs.tmux]}/tmux send "nvim configuration.nix" ENTER;
-          ${lib.makeBinPath[pkgs.tmux]}/tmux send ":NERDTree" ENTER;
-          # window 2
-          ${lib.makeBinPath[pkgs.tmux]}/tmux new-window -n "nixos-rebuild" -c "/etc/nixos";
-          ${lib.makeBinPath[pkgs.tmux]}/tmux split-window -h -c "/etc/nixos";
-          # window 3
-          ${lib.makeBinPath[pkgs.tmux]}/tmux new-window -n "git" -c "/etc/nixos";
-          ${lib.makeBinPath[pkgs.tmux]}/tmux split-window -h -c "/etc/nixos";
-          # move to first window
-          ${lib.makeBinPath[pkgs.tmux]}/tmux select-window -t :=0;
-        ''}";
+        ExecStart = "${pkgs.writeShellApplication {
+          name = "tmux-config-nix";
+          text = ''
+            # new detached session
+            ${lib.getExe pkgs.tmux } new -d -s "nixos" -c "/etc/nixos";
+            # window 1
+            ${lib.getExe pkgs.tmux } rename-window "configuration.nix";
+            ${lib.getExe pkgs.tmux } send "nvim configuration.nix" ENTER;
+            ${lib.getExe pkgs.tmux } send ":NERDTree" ENTER;
+            # window 2
+            ${lib.getExe pkgs.tmux } new-window -n "nixos-rebuild" -c "/etc/nixos";
+            ${lib.getExe pkgs.tmux } split-window -h -c "/etc/nixos";
+            # window 3
+            ${lib.getExe pkgs.tmux } new-window -n "git" -c "/etc/nixos";
+            ${lib.getExe pkgs.tmux } split-window -h -c "/etc/nixos";
+            # move to first window
+            ${lib.getExe pkgs.tmux } select-window -t :=0;
+          '';
+        }}/bin/tmux-config-nix";
 
-        ExecStop = "${pkgs.writeShellScript "tmux-config-nix-stop" ''
-          ${lib.makeBinPath[pkgs.tmux]}/tmux kill-session -t "nixos"
-        ''}";
+        ExecStop = "${pkgs.writeShellApplication {
+          name = "tmux-config-nix-stop";
+          text = ''
+            ${lib.getExe pkgs.tmux } kill-session -t "nixos"
+          '';
+        }}/bin/tmux-config-nix";
       };
 
       Install.WantedBy = [ "default.target" ]; # Start after login
