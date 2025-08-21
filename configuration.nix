@@ -187,6 +187,11 @@
       indent-o-matic
     ];
 
+    extraPackages = with pkgs; [
+      xclip
+      wayclip
+    ];
+
     opts = {
       # Enable line numbers
       number = true;
@@ -215,8 +220,13 @@
       showbreak = ">>";
     };
 
-    # Fix NERDTree being weird
-    globals.NERDTreeMinimalMenu = 1;
+    globals = {
+      # Make clipboard work
+      clipboard = "wayclip";
+
+      # Fix NERDTree being weird
+      NERDTreeMinimalMenu = 1;
+    };
 
     autoGroups = {
       no_cursor_move_on_focus = { clear = true; };
