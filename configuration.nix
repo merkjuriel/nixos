@@ -181,16 +181,20 @@
       nonTextNC.ctermbg = "none";
     };
 
+    extraPackages = with pkgs; [
+      xclip
+      wayclip
+    ];
+
     extraPlugins = with pkgs.vimPlugins; [
       nerdtree
       vim-peekaboo
       indent-o-matic
     ];
 
-    extraPackages = with pkgs; [
-      xclip
-      wayclip
-    ];
+    plugins = {
+      gitsigns.enable = true;
+    };
 
     opts = {
       # Enable line numbers

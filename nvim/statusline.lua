@@ -1,3 +1,19 @@
+-- Colours
+local colors = {
+  light = "#6E738D",
+  dark = "#1E2030",
+  red = "#ED8796",
+  green = "#A6DA95",
+  yellow = "#EED49F",
+  blue = "#8AADF4",
+  magenta = "#C6A0F6",
+  cyan = "#91D7E3",
+  white = "#CAD3F5"
+}
+
+-- Powerline symbols:
+--       
+
 -- Convert each mode into text
 -- For each output of vim.api.nvim_get_mode().mode
 local modes = {
@@ -31,13 +47,19 @@ end
 
 
 -- Set the colours for each mode
-local fg_dark = "#1E2030"
-vim.api.nvim_set_hl(0, 'StatusLineAccent', { fg = fg_dark, bg = "#A6DA95" })
-vim.api.nvim_set_hl(0, 'StatusLineInsertAccent', { fg = fg_dark, bg = "#EED49F" })
-vim.api.nvim_set_hl(0, 'StatusLineVisualAccent', { fg = fg_dark, bg = "#ED8796" })
-vim.api.nvim_set_hl(0, 'StatusLineReplaceAccent', { fg = fg_dark, bg = "#8AADF4" })
-vim.api.nvim_set_hl(0, 'StatusLineCmdLineAccent', { fg = fg_dark, bg = "#C6A0F6" })
-vim.api.nvim_set_hl(0, 'StatusLineTerminalAccent', { fg = fg_dark, bg = "#91D7E3" })
+local mode_accent_bgs = {
+  Default = colors.green,
+  Insert = colors.yellow,
+  Visual = colors.red -- TODO: complete this
+}
+
+
+vim.api.nvim_set_hl(0, 'StatusLineAccent', { fg = colors.dark, bg = colors.green })
+vim.api.nvim_set_hl(0, 'StatusLineInsertAccent', { fg = colors.dark, bg = colors.yellow })
+vim.api.nvim_set_hl(0, 'StatusLineVisualAccent', { fg = colors.dark, bg = colors.red })
+vim.api.nvim_set_hl(0, 'StatusLineReplaceAccent', { fg = colors.dark, bg = colors.blue })
+vim.api.nvim_set_hl(0, 'StatusLineCmdLineAccent', { fg = colors.dark, bg = colors.magenta })
+vim.api.nvim_set_hl(0, 'StatusLineTerminalAccent', { fg = colors.dark, bg = colors.cyan })
 
 -- Update the background colour for each mode
 local function update_mode_colors()
@@ -95,6 +117,46 @@ local function lineinfo()
 end
 
 
+-- Set colours for vcs
+-- GitSignsAdd, GitSignsChange, GitSignsDelete are there by default
+vim.api.nvim_set_hl(0, 'GitSigns', { fg = colors.dark, bg = colors.light })
+vim.api.nvim_set_hl(0, 'GitSignsInv', { fg = colors.light, bg = colors.dark })
+
+-- Git (requires gitsigns.nvim)
+local vcs = function()
+  local git_info = vim.b.gitsigns_status_dict
+
+  -- There's nothing lol
+  if not git_info or git_info.head == "" then
+    return ""
+  end
+
+  local added = git_info.added and ("%#GitSigns#+" .. git_info.added .. " ") or ""
+  local changed = git_info.changed and ("%#GitSigns#~" .. git_info.changed .. " ") or ""
+  local removed = git_info.removed and ("%#GitSigns#-" .. git_info.removed .. " ") or ""
+
+  if git_info.added == 0 then
+    added = ""
+  end
+  if git_info.changed == 0 then
+    changed = ""
+  end
+  if git_info.removed == 0 then
+    removed = ""
+  end
+
+  return table.concat {
+     "%#GitSigns#  ",
+     git_info.head,
+     " ",
+     added,
+     changed,
+     removed,
+     "%#GitSignsInv#%#Normal#"
+  }
+end
+  
+
 -- Build the actual statusline
 
 Statusline = {}
@@ -113,7 +175,8 @@ Statusline.active  = function()
     "%#Statusline#",
     update_mode_colors(),
     mode(),
-    "%#Normal#",
+    "%#Normal#",
+    vcs(),
     filepath(),
     flags(),
     "%=%#StatusLineExtra#",
