@@ -267,6 +267,8 @@
         let &t_8b = "\<Esc>[48;2;%lu;%lu;%lum"
       endif
     '';
+
+    extraConfigLua = builtins.readFile ./nvim/statusline.lua;
   };
 
   programs.tmux = {
