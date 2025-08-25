@@ -53,23 +53,25 @@ local mode_accents = {
   Visual = colors.red, 
   Replace = colors.blue,
   CmdLine = colors.magenta,
-  Terminal = colors.cyan
+  Terminal = colors.cyan,
 }
 
 -- Create highlight groups with inversed
 for k, x in pairs(mode_accents) do
   vim.api.nvim_set_hl(0, "StatusLine" .. k .. "Accent", { fg = colors.dark, bg = x })
   vim.api.nvim_set_hl(0, "StatusLine" .. k .. "AccentInv", { fg = x, bg = colors.dark })
-  vim.api.nvim_set_hl(0, "StatusLine" .. k .. "AccentInvGit", { fg = x, bg = colors.light })
+  vim.api.nvim_set_hl(0, "StatusLine" .. k .. "AccentInv_Git", { fg = x, bg = colors.light })
+
+  vim.api.nvim_set_hl(0, "StatusLine" .. k .. "Accent_Neutral", { fg = colors.light, bg = x })
 end
 
 -- Update the background colour for each mode
-local function update_mode_colors(option)
+local function mode_colors(option)
   local current_mode = vim.api.nvim_get_mode().mode
 
-  -- If git is not used, set InvGit to just Inv
+  -- If git is not used, set Inv_Git to just Inv
   local git_info = vim.b.gitsigns_status_dict
-  if option == "InvGit" and (not git_info or git_info.head == "") then
+  if option == "Inv_Git" and (not git_info or git_info.head == "") then
     option = "Inv"
   end
 
@@ -98,17 +100,30 @@ local function flags()
 end
 
 
+-- Colours for other info
+vim.api.nvim_set_hl(0, "StatusLineNeutralAccent", { fg = colors.dark, bg = colors.light })
+vim.api.nvim_set_hl(0, "StatusLineNeutralAccentInv", { fg = colors.light, bg = colors.dark })
+
+
 -- Format line info
 local function lineinfo()
   if vim.bo.filetype == "alpha" then
     return ""
   end
 
-  -- %P percentage through the file
   -- %l line number
   -- %c column number
   -- %V virtual column number as -{num}
-  return " %l,%c%V    %P "
+  return " %l,%c%V "
+end
+
+local function position()
+  if vim.bo.filetype == "alpha" then
+    return ""
+  end
+
+  -- %P percentage through the file
+  return " %P "
 end
 
 
@@ -156,28 +171,40 @@ end
 
 Statusline = {}
 
-function Statusline.nerdtree()
+Statusline.nerdtree = function()
   -- Default NERDTree statusline
-  return "%{exists('b:NERDTree')?b:NERDTree.root.path.str():''}"
+  return table.concat {
+    "%#StatusLineNeutralAccent#",
+    " NERDTree ",
+    "%#StatusLineNeutralAccentInv#",
+    "%#StatusLine# ",
+    "%{exists('b:NERDTree')?b:NERDTree.root.path.str():''}",
+  }
 end
 
-Statusline.active  = function()
+Statusline.active = function()
   if vim.bo.filetype == "nerdtree" then
     return Statusline.nerdtree()
   end
 
   return table.concat {
-    "%#Statusline#",
-    update_mode_colors(""),
+    "%#StatusLine#",
+    mode_colors(""),
     mode(),
-    update_mode_colors("InvGit"),
+    mode_colors("Inv_Git"),
     "%#Normal#",
     vcs(),
     filepath(),
     flags(),
     "%=%#StatusLineExtra#",
     filetype(),
+    "%#StatusLineNeutralAccent#",
+    "",
     lineinfo(),
+    mode_colors("_Neutral"),
+    "",
+    mode_colors(""),
+    position()
   }
 end
 
@@ -191,7 +218,8 @@ function Statusline.inactive()
     flags(),
     "%=%#StatusLineExtra#",
     filetype(),
-    lineinfo()
+    lineinfo(),
+    position()
   }
 
   local nerdtree_stl = "exists('b:NERDTree')?b:NERDTree.root.path.str():''"
@@ -210,5 +238,6 @@ vim.api.nvim_exec([[
     au!
     au WinEnter,BufEnter * setlocal statusline=%!v:lua.Statusline.active()
     au WinLeave,BufLeave * setlocal statusline=%!v:lua.Statusline.inactive()
+    au FileType nerdtree setlocal statusline=%!v:lua.Statusline.active()
   augroup END
 ]], false)
