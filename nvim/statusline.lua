@@ -14,71 +14,66 @@ local colors = {
 -- Powerline symbols:
 --       
 
--- Convert each mode into text
+-- Convert each mode into text and accent type
 -- For each output of vim.api.nvim_get_mode().mode
 local modes = {
-  ["n"] = "NORMAL",
-  ["no"] = "NORMAL",
-  ["v"] = "VISUAL",
-  ["V"] = "VISUAL LINE",
-  [""] = "VISUAL BLOCK",
-  ["s"] = "SELECT",
-  ["S"] = "SELECT LINE",
-  [""] = "SELECT BLOCK",
-  ["i"] = "INSERT",
-  ["ic"] = "INSERT",
-  ["R"] = "REPLACE",
-  ["Rv"] = "VISUAL REPLACE",
-  ["c"] = "COMMAND",
-  ["cv"] = "VIM EX",
-  ["ce"] = "EX",
-  ["r"] = "PROMPT",
-  ["rm"] = "MOAR",
-  ["r?"] = "CONFIRM",
-  ["!"] = "SHELL",
-  ["t"] = "TERMINAL",
+  ["n"] =   { "NORMAL",         "" },
+  ["no"] =  { "NORMAL",         "" },
+  ["v"] =   { "VISUAL",         "Visual" },
+  ["V"] =   { "VISUAL LINE",    "Visual" },
+  [""] =    { "VISUAL BLOCK",   "Visual" },
+  ["s"] =   { "SELECT",         "" },
+  ["S"] =   { "SELECT LINE",    "" },
+  [""] =    { "SELECT BLOCK",   "" },
+  ["i"] =   { "INSERT",         "Insert" },
+  ["ic"] =  { "INSERT",         "Insert" },
+  ["R"] =   { "REPLACE",        "Replace" },
+  ["Rv"] =  { "VISUAL REPLACE", "Replace" },
+  ["c"] =   { "COMMAND",        "CmdLine" },
+  ["cv"] =  { "VIM EX",         "CmdLine" },
+  ["ce"] =  { "EX",             "CmdLine" },
+  ["r"] =   { "PROMPT",         "" },
+  ["rm"] =  { "MOAR",           "" },
+  ["r?"] =  { "CONFIRM",        "" },
+  ["!"] =   { "SHELL",          "Terminal" },
+  ["t"] =   { "TERMINAL",       "Terminal" }
 }
 
 -- Format the mode
 local function mode()
   local current_mode = vim.api.nvim_get_mode().mode
-  return string.format(" %s ", modes[current_mode]):upper()
+  return string.format(" %s ", modes[current_mode][1]):upper()
 end
 
 
 -- Set the colours for each mode
-local mode_accent_bgs = {
-  Default = colors.green,
+local mode_accents = {
+  [""] = colors.green,
   Insert = colors.yellow,
-  Visual = colors.red -- TODO: complete this
+  Visual = colors.red, 
+  Replace = colors.blue,
+  CmdLine = colors.magenta,
+  Terminal = colors.cyan
 }
 
-
-vim.api.nvim_set_hl(0, 'StatusLineAccent', { fg = colors.dark, bg = colors.green })
-vim.api.nvim_set_hl(0, 'StatusLineInsertAccent', { fg = colors.dark, bg = colors.yellow })
-vim.api.nvim_set_hl(0, 'StatusLineVisualAccent', { fg = colors.dark, bg = colors.red })
-vim.api.nvim_set_hl(0, 'StatusLineReplaceAccent', { fg = colors.dark, bg = colors.blue })
-vim.api.nvim_set_hl(0, 'StatusLineCmdLineAccent', { fg = colors.dark, bg = colors.magenta })
-vim.api.nvim_set_hl(0, 'StatusLineTerminalAccent', { fg = colors.dark, bg = colors.cyan })
+-- Create highlight groups with inversed
+for k, x in pairs(mode_accents) do
+  vim.api.nvim_set_hl(0, "StatusLine" .. k .. "Accent", { fg = colors.dark, bg = x })
+  vim.api.nvim_set_hl(0, "StatusLine" .. k .. "AccentInv", { fg = x, bg = colors.dark })
+  vim.api.nvim_set_hl(0, "StatusLine" .. k .. "AccentInvGit", { fg = x, bg = colors.light })
+end
 
 -- Update the background colour for each mode
-local function update_mode_colors()
+local function update_mode_colors(option)
   local current_mode = vim.api.nvim_get_mode().mode
-  local mode_color = "%#StatusLineAccent#"
-  if current_mode == "n" then
-      mode_color = "%#StatuslineAccent#"
-  elseif current_mode == "i" or current_mode == "ic" then
-      mode_color = "%#StatuslineInsertAccent#"
-  elseif current_mode == "v" or current_mode == "V" or current_mode == "" then
-      mode_color = "%#StatuslineVisualAccent#"
-  elseif current_mode == "R" then
-      mode_color = "%#StatuslineReplaceAccent#"
-  elseif current_mode == "c" then
-      mode_color = "%#StatuslineCmdLineAccent#"
-  elseif current_mode == "t" then
-      mode_color = "%#StatuslineTerminalAccent#"
+
+  -- If git is not used, set InvGit to just Inv
+  local git_info = vim.b.gitsigns_status_dict
+  if option == "InvGit" and (not git_info or git_info.head == "") then
+    option = "Inv"
   end
-  return mode_color
+
+  return "%#StatusLine" .. modes[current_mode][2] .. "Accent" .. option .. "#"
 end
 
 
@@ -146,7 +141,7 @@ local vcs = function()
   end
 
   return table.concat {
-     "%#GitSigns#  ",
+     "%#GitSigns#  ",
      git_info.head,
      " ",
      added,
@@ -173,9 +168,10 @@ Statusline.active  = function()
 
   return table.concat {
     "%#Statusline#",
-    update_mode_colors(),
+    update_mode_colors(""),
     mode(),
-    "%#Normal#",
+    update_mode_colors("InvGit"),
+    "%#Normal#",
     vcs(),
     filepath(),
     flags(),
