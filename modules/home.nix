@@ -77,7 +77,7 @@
   # EWW
   programs.eww = {
     enable = true;
-    configDir = ./eww;
+    configDir = ../extra-config/eww;
   };
 
   # Cursor theme
@@ -235,7 +235,7 @@
     defaultProfile = "Custom";
 
     customColorSchemes = {
-      catpuccin-macchiato-edit = ./konsole/catppuccin-macchiato-edit.colorscheme;
+      catpuccin-macchiato-edit = ../extra-config/konsole/catppuccin-macchiato-edit.colorscheme;
     };
 
     profiles.custom = {

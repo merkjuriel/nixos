@@ -21,8 +21,8 @@
 
         modules = [ 
           # Import some config files
-          ./configuration.nix 
-          ./hardware-configuration.nix
+          ./modules/configuration.nix 
+          ./modules/hardware-configuration.nix
 
           # Import some modules
           inputs.nixvim.nixosModules.nixvim
@@ -75,7 +75,7 @@
 
               # Basic home manager configuration
               users."${username}" = {
-                imports = [ ./home.nix ];
+                imports = [ ./modules/home.nix ];
                 home.username = username;
                 home.homeDirectory = "/home/${username}";
               };

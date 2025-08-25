@@ -272,7 +272,7 @@
       endif
     '';
 
-    extraConfigLua = builtins.readFile ./nvim/statusline.lua;
+    extraConfigLua = builtins.readFile ../extra-config/nvim/statusline.lua;
   };
 
   programs.tmux = {
@@ -296,7 +296,7 @@
         bind % split-window -h -c "#{pane_current_path}"
         bind c new-window -c "#{pane_current_path}"
       ''
-      (builtins.readFile ./tmux/theme.sh)
+      (builtins.readFile ../extra-config/tmux/theme.sh)
     ];
   };
 
