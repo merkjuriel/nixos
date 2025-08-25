@@ -11,6 +11,12 @@ local colors = {
   white = "#CAD3F5"
 }
 
+-- Get colours from colorscheme
+-- Use as get_hl("Keyword").foreground
+local function get_hl(hl_name)
+  return vim.api.nvim_get_hl_by_name(hl_name, true)
+end
+
 -- Powerline symbols:
 --       
 
@@ -104,7 +110,6 @@ end
 vim.api.nvim_set_hl(0, "StatusLineNeutralAccent", { fg = colors.dark, bg = colors.light })
 vim.api.nvim_set_hl(0, "StatusLineNeutralAccentInv", { fg = colors.light, bg = colors.dark })
 
-
 -- Format line info
 local function lineinfo()
   if vim.bo.filetype == "alpha" then
@@ -117,6 +122,7 @@ local function lineinfo()
   return " %l,%c%V "
 end
 
+-- Format position (e.g Top/25%/Bot)
 local function position()
   if vim.bo.filetype == "alpha" then
     return ""
@@ -224,7 +230,7 @@ function Statusline.inactive()
 
   local nerdtree_stl = "exists('b:NERDTree')?b:NERDTree.root.path.str():''"
 
-  -- %{% ... %} evaluate everything inside as VimL
+  -- %{% ... %} evaluate everything inside as Vimscript
   -- ... ? ... : ... inline if/else
   return string.format(
     "%%{%% &filetype!='nerdtree' ? \" %s \" : %s %%}",
