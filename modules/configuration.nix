@@ -35,7 +35,7 @@
   };
 
 
-  # -- SERVICES --
+  # -- SERVICES: GUI --
 
   # Enable the X11 windowing system.
   # You can disable this if you're only using the Wayland session.
@@ -57,6 +57,9 @@
     layout = "us";
     variant = "";
   };
+
+
+  # -- SERVICES: OTHER --
 
   # Enable CUPS to print documents.
   services.printing.enable = true;

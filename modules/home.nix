@@ -72,6 +72,7 @@
     };
   };
 
+
   # -- EXTRA CONFIGURATION: GUI --
 
   # Waybar
@@ -295,36 +296,40 @@
     tmux-config-nix = {
       Unit.Description = "tmux session for nix configs";
 
-      Service = {
-        Type = "forking";
+      Service = 
+        let
+          tmux = lib.getExe pkgs.tmux;
+        in
+        {
+          Type = "forking";
 
-        ExecStart = "${pkgs.writeShellApplication {
-          name = "tmux-config-nix";
-          text = ''
-            # new detached session
-            ${lib.getExe pkgs.tmux } new -d -s "nixos" -c "/etc/nixos";
-            # window 1
-            ${lib.getExe pkgs.tmux } rename-window "configuration.nix";
-            ${lib.getExe pkgs.tmux } send "nvim configuration.nix" ENTER;
-            ${lib.getExe pkgs.tmux } send ":NERDTree" ENTER;
-            # window 2
-            ${lib.getExe pkgs.tmux } new-window -n "nixos-rebuild" -c "/etc/nixos";
-            ${lib.getExe pkgs.tmux } split-window -h -c "/etc/nixos";
-            # window 3
-            ${lib.getExe pkgs.tmux } new-window -n "git" -c "/etc/nixos";
-            ${lib.getExe pkgs.tmux } split-window -h -c "/etc/nixos";
-            # move to first window
-            ${lib.getExe pkgs.tmux } select-window -t :=0;
-          '';
-        }}/bin/tmux-config-nix";
+          ExecStart = "${pkgs.writeShellApplication {
+            name = "tmux-config-nix";
+            text = ''
+              # new detached session
+              ${tmux} new -d -s "nixos" -c "/etc/nixos";
+              # window 1
+              ${tmux} rename-window "configuration.nix";
+              ${tmux} send "nvim" ENTER;
+              ${tmux} send ":NERDTree" ENTER;
+              # window 2
+              ${tmux} new-window -n "nixos-rebuild" -c "/etc/nixos";
+              ${tmux} split-window -h -c "/etc/nixos";
+              # window 3
+              ${tmux} new-window -n "git" -c "/etc/nixos";
+              ${tmux} split-window -h -c "/etc/nixos";
+              # move to first window
+              ${tmux} select-window -t :=0;
+            '';
+          }}/bin/tmux-config-nix";
 
-        ExecStop = "${pkgs.writeShellApplication {
-          name = "tmux-config-nix-stop";
-          text = ''
-            ${lib.getExe pkgs.tmux } kill-session -t "nixos"
-          '';
-        }}/bin/tmux-config-nix";
-      };
+          ExecStop = "${pkgs.writeShellApplication {
+            name = "tmux-config-nix-stop";
+            text = ''
+              ${tmux} kill-session -t "nixos"
+            '';
+          }}/bin/tmux-config-nix-stop";
+        };
 
       Install.WantedBy = [ "default.target" ]; # Start after login
     };
