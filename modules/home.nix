@@ -80,9 +80,9 @@
   };
 
   # Config files for Waybar
-  xdg.configFile = {
-    "waybar/config.jsonc".source = ../extra-config/waybar/config.jsonc;
-    "waybar/style.css".source = ../extra-config/waybar/style.css;
+  xdg.configFile."waybar" = {
+    source = ../extra-config/waybar;
+    recursive = true;
   };
 
   # Cursor theme
