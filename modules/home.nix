@@ -74,12 +74,6 @@
 
   # -- EXTRA CONFIGURATION: GUI --
 
-  # EWW
-  programs.eww = {
-    enable = true;
-    configDir = ../extra-config/eww;
-  };
-
   # Cursor theme
   home.pointerCursor = 
     let 
