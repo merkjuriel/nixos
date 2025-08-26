@@ -74,6 +74,17 @@
 
   # -- EXTRA CONFIGURATION: GUI --
 
+  # Waybar
+  programs.waybar = {
+    enable = true;
+  };
+
+  # Config files for Waybar
+  xdg.configFile = {
+    "waybar/config.jsonc".source = ../extra-config/waybar/config.jsonc;
+    "waybar/style.css".source = ../extra-config/waybar/style.css;
+  };
+
   # Cursor theme
   home.pointerCursor = 
     let 
