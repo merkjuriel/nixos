@@ -124,7 +124,7 @@
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     # general
-    anki
+    anki-bin
     kdePackages.kate
     librewolf lunatask
     picard
