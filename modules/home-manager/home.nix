@@ -257,11 +257,6 @@
     };
   };
 
-  /*programs.niri = {
-    enable = true;
-    package = pkgs.niri-stable;
-  };*/
-
 
   # -- EXTRA CONFIGURATION: OTHER --
 

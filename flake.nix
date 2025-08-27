@@ -5,7 +5,7 @@
 
     plasma-manager.url = "github:nix-community/plasma-manager";
     nixvim.url = "github:nix-community/nixvim";
-    niri.url = "github:sodiboo/niri-flake";
+    #niri.url = "github:sodiboo/niri-flake";
   };
 
   outputs = 
@@ -72,7 +72,6 @@
               users."${username}" = {
                 imports = [ 
                   ./modules/home-manager/home.nix
-                  #./modules/home-manager/niri.nix
                 ];
                 home.username = username;
                 home.homeDirectory = "/home/${username}";

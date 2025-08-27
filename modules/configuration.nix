@@ -44,9 +44,6 @@
   # Enable the KDE Plasma Desktop Environment.
   services.displayManager.sddm.enable = true;
   services.desktopManager.plasma6.enable = true;
-  
-  # Enable Niri Wayland compositor 
-  programs.niri.enable = true;
 
   # Configure keymap in X11
   services.xserver.xkb = {
