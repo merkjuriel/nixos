@@ -82,7 +82,7 @@
 
   # Config files for Waybar
   xdg.configFile."waybar" = {
-    source = ../extra-config/waybar;
+    source = ../../extra-config/waybar;
     recursive = true;
   };
 
@@ -241,7 +241,7 @@
     defaultProfile = "Custom";
 
     customColorSchemes = {
-      catpuccin-macchiato-edit = ../extra-config/konsole/catppuccin-macchiato-edit.colorscheme;
+      catpuccin-macchiato-edit = ../../extra-config/konsole/catppuccin-macchiato-edit.colorscheme;
     };
 
     profiles.custom = {
@@ -257,10 +257,10 @@
     };
   };
 
-  programs.niri = {
+  /*programs.niri = {
     enable = true;
     package = pkgs.niri-stable;
-  };
+  };*/
 
 
   # -- EXTRA CONFIGURATION: OTHER --

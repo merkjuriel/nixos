@@ -44,10 +44,6 @@
   # Enable the KDE Plasma Desktop Environment.
   services.displayManager.sddm.enable = true;
   services.desktopManager.plasma6.enable = true;
-
-  # Enable the LXQt Desktop Environment.
-  #services.displayManager.lightdm.enable = true;
-  #services.desktopManager.lxqt.enable = true;
   
   # Enable Niri Wayland compositor 
   programs.niri.enable = true;

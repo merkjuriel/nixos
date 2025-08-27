@@ -31,13 +31,7 @@
           {
             # -- GENERAL SETTINGS --
 
-            # This value determines the NixOS release from which the default
-            # settings for stateful data, like file locations and database versions
-            # on your system were taken. It‘s perfectly fine and recommended to leave
-            # this value at the release version of the first install of this system.
-            # Before changing this value read the documentation for this option
-            # (e.g. man configuration.nix or on https://nixos.org/nixos/options.html).
-            system.stateVersion = "25.05"; # Did you read the comment?
+            system.stateVersion = "25.05"; # DO NOT CHANGE 
 
             # Bootloader.
             boot.loader.systemd-boot.enable = true;
@@ -59,9 +53,9 @@
               home-manager.nixosModules.home-manager
             ];
 
-            nixpkgs.overlays = [ 
-              inputs.niri.overlays.niri 
-            ];
+            # Uncomment to use niri-flake
+            #nixpkgs.overlays = [ inputs.niri.overlays.niri ];
+
 
             # -- HOME MANAGER --
 
@@ -70,12 +64,16 @@
               useUserPackages = true;
               sharedModules = [
                 inputs.plasma-manager.homeManagerModules.plasma-manager
-                inputs.niri.homeModules.niri
+                # Uncomment to use niri-flake
+                #inputs.niri.homeModules.niri
               ];
 
               # Basic home manager configuration
               users."${username}" = {
-                imports = [ ./modules/home.nix ];
+                imports = [ 
+                  ./modules/home-manager/home.nix
+                  #./modules/home-manager/niri.nix
+                ];
                 home.username = username;
                 home.homeDirectory = "/home/${username}";
               };
