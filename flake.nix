@@ -63,7 +63,7 @@
               useGlobalPkgs = true;
               useUserPackages = true;
               sharedModules = [
-                inputs.plasma-manager.homeManagerModules.plasma-manager
+                inputs.plasma-manager.homeModules.plasma-manager
                 # Uncomment to use niri-flake
                 #inputs.niri.homeModules.niri
               ];
