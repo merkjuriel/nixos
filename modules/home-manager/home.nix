@@ -253,7 +253,9 @@
         size = 11;
       };
 
-      # TODO: Enable "Use line characters contained in font" declaratively.
+      extraConfig = {
+        Appearance.UseFontLineChararacters = true;
+      };
     };
   };
 
