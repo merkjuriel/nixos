@@ -57,6 +57,13 @@
   # Enable CUPS to print documents.
   services.printing.enable = true;
 
+  # Autodetect IPP Everywhere printers.
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    openFirewall = true;
+  };
+
   # Enable sound with pipewire.
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
@@ -121,6 +128,7 @@
   environment.systemPackages = with pkgs; [
     # general
     anki-bin
+    hplip
     kdePackages.kate
     librewolf lunatask
     picard
