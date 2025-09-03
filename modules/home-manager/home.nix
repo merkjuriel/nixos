@@ -33,6 +33,7 @@
     shellAliases = {
       ls = "eza --icons";
       "_ls" = "command ls";
+      todo = "grep -rnoT 'TODO*:.*'";
     };
     history.size = 10000;
 
