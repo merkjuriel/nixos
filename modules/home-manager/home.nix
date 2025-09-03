@@ -58,6 +58,8 @@
 
   programs.git = {
     enable = true;
+    package = pkgs.gitFull;
+
     userName = "writeblankspace";
     userEmail = "75297066+writeblankspace@users.noreply.github.com";
 
@@ -67,7 +69,12 @@
 
     extraConfig = {
       init = { defaultBranch = "main"; };
-      credential.helper = "${ pkgs.git.override { withLibsecret = true; } }/bin/git-credential-libsecret";
+
+      credential = {
+        helper = "libsecret";
+        #helper = "${ pkgs.git.override { withLibsecret = true; } }/bin/git-credential-libsecret";
+      };
+
       safe = { directory = "/etc/nixos"; };
     };
   };
