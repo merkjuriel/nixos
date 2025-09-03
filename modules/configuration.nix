@@ -282,6 +282,9 @@
     '';
 
     extraConfigLua = builtins.readFile ../extra-config/nvim/statusline.lua;
+
+    # TODO: fix clipboard; does not paste onto LibreWolf, but does anywhere else
+    # TODO: fix BufLeave,WinLeave not executed when opening buffer from NERDTree
   };
 
   programs.tmux = {
