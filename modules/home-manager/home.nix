@@ -181,13 +181,13 @@
           idleTimeoutWhenLocked = 120; # 2 minutes
         };
         
-        whenLaptopLidClosed = "sleep";
+        whenLaptopLidClosed = "hibernate";
         # When enabled, lid action is inhibited when external monitor is connected
         inhibitLidActionWhenExternalMonitorConnected = false;
 
         powerButtonAction = "showLogoutScreen";
         powerProfile = "balanced";
-        whenSleepingEnter = "hybridSleep";
+        whenSleepingEnter = "standbyThenHibernate";
       };
 
       # Behaviour on battery (i.e. discharging)
@@ -205,12 +205,12 @@
           idleTimeoutWhenLocked = 120; # 2 minutes
         };
 
-        whenLaptopLidClosed = "sleep";
+        whenLaptopLidClosed = "hibernate";
         inhibitLidActionWhenExternalMonitorConnected = false;
 
         powerButtonAction = "showLogoutScreen";
         powerProfile = "powerSaving";
-        whenSleepingEnter = "hybridSleep";
+        whenSleepingEnter = "standbyThenHibernate";
       };
 
       # Behaviour on low battery
