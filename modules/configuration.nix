@@ -135,6 +135,9 @@
     syncthing
     vlc
 
+    # programming
+    jdk
+
     # RICE
     eww
 
