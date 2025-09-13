@@ -20,6 +20,7 @@
 
     # programming
     jdk
+    jetbrains.idea-community
 
     # RICE
     eww
