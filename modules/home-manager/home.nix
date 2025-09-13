@@ -293,6 +293,8 @@
       vscjava.vscode-java-debug
       redhat.java
       vscodevim.vim
+      catppuccin.catppuccin-vsc
+      catppuccin.catppuccin-vsc-icons
     ];
   };
 
