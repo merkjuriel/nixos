@@ -21,6 +21,7 @@
 
         modules = [ 
           # Import some config files
+          ./modules/installed-pkgs.nix
           ./modules/configuration.nix 
           ./modules/hardware-configuration.nix
 

@@ -118,57 +118,6 @@
   };
 
 
-  # -- PACKAGES --
-
-  # Allow unfree packages
-  nixpkgs.config.allowUnfree = true;
-
-  # List packages installed in system profile. To search, run:
-  # $ nix search wget
-  environment.systemPackages = with pkgs; [
-    # general
-    anki-bin
-    hplip
-    kdePackages.kate
-    librewolf lunatask
-    picard
-    syncthing
-    vlc
-
-    # programming
-    jdk
-
-    # RICE
-    eww
-
-    # terminal
-    git gh
-    wget lolcat eza glow
-    neofetch terminal-colors
-    nh
-    # clipboards
-    xclip wayclip
-
-    # unfree
-    obsidian
-  ];
-
-  # Fonts
-  fonts = {
-    enableDefaultPackages = true;
-    packages = with pkgs; [
-      nerd-fonts.victor-mono
-      nerd-fonts.iosevka
-    ];
-
-    fontconfig = {
-      defaultFonts = {
-        monospace = [ "Iosevka" ];
-      };
-    };
-  };
-
-
   # -- EXTRA CONFIGURATION --
 
   # Install zsh
