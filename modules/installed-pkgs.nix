@@ -14,6 +14,7 @@
     hplip
     kdePackages.kate
     librewolf lunatask
+    openvpn
     picard
     syncthing
     vlc
