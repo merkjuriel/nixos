@@ -6,6 +6,8 @@
     plasma-manager.url = "github:nix-community/plasma-manager";
     nixvim.url = "github:nix-community/nixvim";
     #niri.url = "github:sodiboo/niri-flake";
+
+    windscribe.url = "github:parkerrdev/nixpkgs-windscribe";
   };
 
   outputs = 
