@@ -11,6 +11,7 @@
   environment.systemPackages = with pkgs; [
     # general
     anki-bin
+    easyeffects
     hplip
     kdePackages.kate
     librewolf lunatask
