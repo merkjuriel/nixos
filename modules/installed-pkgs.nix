@@ -11,6 +11,7 @@
   environment.systemPackages = with pkgs; [
     # general
     anki-bin
+    cava
     easyeffects
     hplip
     kdePackages.kate
