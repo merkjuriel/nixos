@@ -61,14 +61,17 @@
     enable = true;
     package = pkgs.gitFull;
 
-    userName = "writeblankspace";
-    userEmail = "75297066+writeblankspace@users.noreply.github.com";
+    settings = {
 
-    aliases = {
-      graph = "-c core.pager='less -SRF' log --graph --all --decorate --abbrev-commit --relative-date";
-    };
+      user = {
+        name = "writeblankspace";
+        email = "75297066+writeblankspace@users.noreply.github.com";
+      };
 
-    extraConfig = {
+      alias = {
+        graph = "-c core.pager='less -SRF' log --graph --all --decorate --abbrev-commit --relative-date";
+      };
+
       init = { defaultBranch = "main"; };
 
       credential = {
@@ -77,6 +80,7 @@
 
       safe = { directory = "/etc/nixos"; };
     };
+
   };
 
 

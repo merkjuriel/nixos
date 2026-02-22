@@ -24,7 +24,7 @@
 
     # programming
     jdk
-    jetbrains.idea-community
+    jetbrains.idea-oss
 
     # RICE
     eww
