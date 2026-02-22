@@ -144,6 +144,17 @@
   };
 
 
+  # Video
+  hardware.graphics = {
+    enable = true;
+    extraPackages = with pkgs; [
+      intel-media-driver
+    ];
+  };
+
+  environment.sessionVariables = { LIBVA_DRIVER_NAME = "iHD"; };
+
+
   # Install zsh
   programs.zsh.enable = true;
   users.defaultUserShell = pkgs.zsh;
