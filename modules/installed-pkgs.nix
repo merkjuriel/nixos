@@ -13,6 +13,7 @@
     anki-bin
     cava
     easyeffects
+    ffmpeg-full
     hplip
     kdePackages.kate
     librewolf lunatask
