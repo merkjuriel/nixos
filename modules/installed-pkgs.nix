@@ -14,6 +14,7 @@
     cava
     easyeffects
     ffmpeg-full
+    gparted
     hplip
     kdePackages.kate
     librewolf lunatask
