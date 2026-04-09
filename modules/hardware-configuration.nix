@@ -25,7 +25,7 @@
     };
 
   swapDevices =
-    [ { device = "/dev/disk/by-uuid/b1070293-08f5-4689-9e71-cc5533f8ca95"; }
+    [ { device = "/dev/disk/by-uuid/fc107577-7df3-4813-ba38-375aa2c4341a"; }
     ];
 
   # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
