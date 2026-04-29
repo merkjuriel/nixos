@@ -23,6 +23,7 @@
     picard
     syncthing
     vlc
+    xournalpp
 
     # programming
     jdk
