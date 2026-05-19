@@ -35,7 +35,7 @@
     # terminal
     git gh
     wget lolcat eza glow
-    neofetch terminal-colors
+    fastfetch terminal-colors
     nh
     # clipboards
     xclip wayclip
