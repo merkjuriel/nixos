@@ -17,7 +17,7 @@
     gparted
     hplip
     kdePackages.kate
-    librewolf lunatask
+    libreoffice-qt librewolf lunatask
     openvpn
     pcsx2
     picard
