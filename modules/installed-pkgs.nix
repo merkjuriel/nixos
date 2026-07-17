@@ -21,6 +21,7 @@
     openvpn
     pcsx2
     picard
+    qbittorrent
     syncthing
     vlc
     xournalpp
