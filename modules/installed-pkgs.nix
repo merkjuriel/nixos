@@ -17,6 +17,7 @@
     gparted
     hplip
     kdePackages.kate
+    kitty
     libreoffice-qt librewolf lunatask
     openvpn
     pcsx2

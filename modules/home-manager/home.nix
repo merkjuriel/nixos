@@ -86,17 +86,6 @@
 
   # -- EXTRA CONFIGURATION: GUI --
 
-  # Waybar
-  programs.waybar = {
-    enable = true;
-  };
-
-  # Config files for Waybar
-  xdg.configFile."waybar" = {
-    source = ../../extra-config/waybar;
-    recursive = true;
-  };
-
   # Cursor theme
   home.pointerCursor = 
     let 
@@ -119,6 +108,21 @@
         "https://github.com/ful1e5/Bibata_Cursor_Rainbow/releases/download/v1.1.2/Bibata-Rainbow-Modern.tar.gz"
         "sha256-Ps+IKPwQoRwO9Mqxwc/1nHhdBT2R25IoeHLKe48uHB8="
         "Bibata-Rainbow-Modern";
+
+  # Hyprland
+  xdg.configFile."hypr" = {
+    source = ../../extra-config/hypr;
+    recursive = true;
+  };
+
+  # kitty
+  programs.kitty = {
+    enable = true;
+    settings = {
+      background_opacity = "0.5";
+      background_blur = 5;
+    };
+  };
 
   # KDE Plasma
   programs.plasma = {

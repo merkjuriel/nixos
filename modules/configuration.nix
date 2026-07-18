@@ -45,6 +45,9 @@
   services.displayManager.sddm.enable = true;
   services.desktopManager.plasma6.enable = true;
 
+  # Enable Hyprland
+  programs.hyprland.enable = true;
+
   # Configure keymap in X11
   services.xserver.xkb = {
     layout = "us";
@@ -270,7 +273,6 @@
 
     extraConfigLua = builtins.readFile ../extra-config/nvim/statusline.lua;
 
-    # TODO: fix clipboard; does not paste onto LibreWolf, but does anywhere else
     # TODO: fix BufLeave,WinLeave not executed when opening buffer from NERDTree
   };
 

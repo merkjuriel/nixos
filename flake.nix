@@ -5,7 +5,6 @@
 
     plasma-manager.url = "github:nix-community/plasma-manager";
     nixvim.url = "github:nix-community/nixvim";
-    #niri.url = "github:sodiboo/niri-flake";
 
     windscribe.url = "github:parkerrdev/nixpkgs-windscribe";
   };
@@ -56,9 +55,6 @@
               home-manager.nixosModules.home-manager
             ];
 
-            # Uncomment to use niri-flake
-            #nixpkgs.overlays = [ inputs.niri.overlays.niri ];
-
 
             # -- HOME MANAGER --
 
@@ -67,8 +63,6 @@
               useUserPackages = true;
               sharedModules = [
                 inputs.plasma-manager.homeModules.plasma-manager
-                # Uncomment to use niri-flake
-                #inputs.niri.homeModules.niri
               ];
 
               # Basic home manager configuration
