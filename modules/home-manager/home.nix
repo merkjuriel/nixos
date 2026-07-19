@@ -132,7 +132,7 @@
 
   # Quickshell
   xdg.configFile."quickshell" = {
-    source = config.lib.file.mkOutOfStoreSymlink ../../extra-config/quickshell;
+    source = config.lib.file.mkOutOfStoreSymlink /etc/nixos/extra-config/quickshell;
     force = true;
     recursive = true;
   };
