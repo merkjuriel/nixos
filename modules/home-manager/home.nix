@@ -109,9 +109,15 @@
         "sha256-Ps+IKPwQoRwO9Mqxwc/1nHhdBT2R25IoeHLKe48uHB8="
         "Bibata-Rainbow-Modern";
 
+  # GTK theming and such
+  gtk = {
+    enable = true;
+  };
+
   # Hyprland
   xdg.configFile."hypr" = {
-    source = ../../extra-config/hypr;
+    source = config.lib.file.mkOutOfStoreSymlink "extra-config/hypr";
+    force = true;
     recursive = true;
   };
 
