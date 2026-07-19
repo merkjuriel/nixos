@@ -116,7 +116,7 @@
 
   # Hyprland
   xdg.configFile."hypr" = {
-    source = config.lib.file.mkOutOfStoreSymlink "extra-config/hypr";
+    source = config.lib.file.mkOutOfStoreSymlink ../../extra-config/hypr;
     force = true;
     recursive = true;
   };
@@ -132,7 +132,7 @@
 
   # Quickshell
   xdg.configFile."quickshell" = {
-    source = config.lib.file.mkOutOfStoreSymlink "extra-config/quickshell";
+    source = config.lib.file.mkOutOfStoreSymlink ../../extra-config/quickshell;
     force = true;
     recursive = true;
   };
