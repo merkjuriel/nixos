@@ -35,6 +35,12 @@
   };
 
 
+  # -- HOME MANAGER --
+
+  # In case files might get 'clobbered', put the old files in trash
+  home-manager.backupCommand = "${pkgs.trash-cli}/bin/trash";
+
+
   # -- SERVICES: GUI --
 
   # Enable the X11 windowing system.

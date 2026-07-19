@@ -32,7 +32,7 @@
     jetbrains.idea-oss
 
     # RICE
-    eww
+    quickshell
 
     # terminal
     git gh

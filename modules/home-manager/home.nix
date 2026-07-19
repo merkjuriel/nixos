@@ -130,6 +130,13 @@
     };
   };
 
+  # Quickshell
+  xdg.configFile."quickshell" = {
+    source = config.lib.file.mkOutOfStoreSymlink "extra-config/quickshell";
+    force = true;
+    recursive = true;
+  };
+
   # KDE Plasma
   programs.plasma = {
     enable = true;
