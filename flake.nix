@@ -31,6 +31,7 @@
           inputs.nixvim.nixosModules.nixvim
 
           # Custom options
+          # access with config.mine.foo
           {
             options = {
               mine.nixPath = nixpkgs.lib.mkOption { type = nixpkgs.lib.types.str; };
