@@ -14,6 +14,7 @@
     let
       hostname = "nixos";
       username = "me";
+      nixPath = "/etc/nixos";
     in
     {
       nixosConfigurations."${hostname}" = nixpkgs.lib.nixosSystem {
@@ -28,6 +29,16 @@
 
           # Import some modules
           inputs.nixvim.nixosModules.nixvim
+
+          # Custom options
+          {
+            options = {
+              mine.nixPath = nixpkgs.lib.mkOption { type = nixpkgs.lib.types.str; };
+            };
+            config = {
+              mine.nixPath = nixPath;
+            };
+          }
 
           # Extra configuration
           {
