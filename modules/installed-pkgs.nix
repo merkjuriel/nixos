@@ -23,6 +23,7 @@
     pcsx2
     picard
     qbittorrent
+    rpcs3
     syncthing
     vlc
     xournalpp

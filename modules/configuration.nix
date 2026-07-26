@@ -163,6 +163,8 @@
 
   environment.sessionVariables = { LIBVA_DRIVER_NAME = "iHD"; };
 
+  # Enable controllers
+  hardware.steam-hardware.enable = true;
 
   # Install zsh
   programs.zsh.enable = true;
