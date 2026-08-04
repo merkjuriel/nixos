@@ -161,14 +161,143 @@
     # TODO: centre snap zone for windows (Window Behaviour > Movement)
     # TODO: disable slide desktop background (Virtual Desktops)
 
-    kwin.effects = {
-      desktopSwitching.animation = "slide";
-      dimAdminMode.enable = true;
-      dimInactive.enable = true;
-      minimization.animation = "squash";
-      slideBack.enable = true;
-      windowOpenClose.animation = "glide";
-      wobblyWindows.enable = true;
+    panels = [
+      # Top panel
+      {
+        location = "top";
+        alignment = "center";
+        height = 40;
+        screen = "all";
+        opacity = "opaque";
+        floating = true;
+
+        widgets = [
+          # Virtual desktops
+          {
+            pager.general = {
+              showWindowOutlines = true;
+              showApplicationIconsOnWindowOutlines = false;
+              showOnlyCurrentScreen = false;
+              navigationWrapsAround = false;
+              displayedText = "none";
+            };
+          }
+          "org.kde.plasma.appmenu"
+          "org.kde.plasma.panelspacer"
+          {
+            systemMonitor = {
+              title = "Resources";
+              showTitle = false;
+              showLegend = true;
+              displayStyle = "org.kde.ksysguard.linechart";
+              sensors = [
+                {
+                  name = "cpu/all/usage";
+                  color = "61,174,233";
+                  label = "CPU %";
+                }
+                {
+                  name = "gpu/all/usage";
+                  color = "233,61,156";
+                  label = "CPU %";
+                }
+              ];
+              totalSensors = [
+                "cpu/all/usage"
+                "gpu/all/usage"
+              ];
+            };
+          }
+          {
+            systemTray = {
+              icons = {
+                spacing = "medium";
+                scaleToFit = false;
+              };
+              items = {
+                hidden = [
+                  "org.kde.plasma.volume"
+                  "org.kde.plasma.brightness"
+                  "org.kde.plasma.display"
+                ];
+                shown = [
+                  "org.kde.plasma.networks"
+                  "org.kde.plasma.battery"
+                ];
+              };
+            };
+          }
+          {
+            digitalClock = {
+              date = {
+                enable = true;
+                format = "isoDate";
+                position = "belowTime";
+              };
+              time = {
+                showSeconds = "onlyInTooltip";
+                format = "24h";
+              };
+              font = {
+                family = "Noto Sans";
+                size = 10;
+              };
+            };
+          }
+        ];
+      }
+
+      # Bottom panel
+      {
+        location = "bottom";
+        alignment = "center";
+        screen = "all";
+        opacity = "translucent";
+        hiding = "dodgewindows";
+        minLength = 40;
+
+        widgets = [
+          # Application launcher
+          {
+            kickoff = {
+              sortAlphabetically = true;
+              icon = "nix-snowflake-white";
+            };
+          }
+          # Tasks
+          {
+            iconTasks = {
+              launchers = [
+                "applications:org.kde.dolphin.desktop"
+                "applications:org.kde.konsole.desktop"
+              ];
+            };
+          }
+        ];
+      }
+    ];
+
+    kwin = {
+      effects = {
+        desktopSwitching.animation = "slide";
+        dimAdminMode.enable = true;
+        dimInactive.enable = true;
+        minimization.animation = "squash";
+        slideBack.enable = true;
+        windowOpenClose.animation = "glide";
+        wobblyWindows.enable = true;
+      };
+
+      titlebarButtons = {
+        left = [
+          "keep-above-windows"
+        ];
+        right = [
+          "minimize"
+          "maximize"
+          "close"
+        ];
+      };
     };
 
     kscreenlocker = {

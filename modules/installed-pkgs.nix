@@ -24,6 +24,7 @@
     picard
     qbittorrent
     rpcs3
+    spotiflac
     syncthing
     vlc
     xournalpp
