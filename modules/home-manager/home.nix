@@ -86,6 +86,17 @@
 
   # -- EXTRA CONFIGURATION: GUI --
 
+  # Catppuccin
+  catppuccin = {
+    enable = true;
+
+    accent = "maroon";
+    flavor = "macchiato";
+
+    # Auto-enroll ports
+    autoEnable = true;
+  };
+
   # Cursor theme
   home.pointerCursor = 
     let 
@@ -148,7 +159,8 @@
       };
     };
 
-    workspace.colorScheme = "BreezeDark";
+    # Run `plasma-apply-colorscheme --list-schemes` for valid options
+    workspace.colorScheme = "CatppuccinMacchiatoMaroon"; 
 
     desktop.mouseActions.verticalScroll = "switchVirtualDesktop";
 
@@ -157,9 +169,6 @@
     kwin.virtualDesktops.names = [
       "Home" "School" "Projects" "misc"
     ];
-
-    # TODO: centre snap zone for windows (Window Behaviour > Movement)
-    # TODO: disable slide desktop background (Virtual Desktops)
 
     panels = [
       # Top panel
@@ -199,7 +208,7 @@
                 {
                   name = "gpu/all/usage";
                   color = "233,61,156";
-                  label = "CPU %";
+                  label = "GPU %";
                 }
               ];
               totalSensors = [
@@ -240,6 +249,7 @@
               };
               font = {
                 family = "Noto Sans";
+                weight = 400; # regular
                 size = 10;
               };
             };
@@ -268,8 +278,10 @@
           {
             iconTasks = {
               launchers = [
+                "applications:systemsettings.desktop"
                 "applications:org.kde.dolphin.desktop"
                 "applications:org.kde.konsole.desktop"
+                "applications:librewolf.desktop"
               ];
             };
           }
@@ -290,6 +302,7 @@
 
       titlebarButtons = {
         left = [
+          "on-all-desktops"
           "keep-above-windows"
         ];
         right = [
@@ -390,6 +403,16 @@
       general.pausePlayersOnSuspend = true;
 
     };
+
+    # Low-level settings
+    configFile = {
+      kwinrc = {
+        # Don't slide background on desktop switch
+        "Effect-slide".SlideBackground = false;
+        # Snap windows to the center when moving them
+        Windows.CenterSnapZone = 20;
+      };
+    };
   };
 
   programs.konsole = {
@@ -442,8 +465,9 @@
       vscjava.vscode-java-debug
       redhat.java
       vscodevim.vim
-      catppuccin.catppuccin-vsc
-      catppuccin.catppuccin-vsc-icons
+      # We are already using global catppuccin
+      #catppuccin.catppuccin-vsc
+      #catppuccin.catppuccin-vsc-icons
     ];
   };
 

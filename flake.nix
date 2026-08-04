@@ -5,6 +5,7 @@
 
     plasma-manager.url = "github:nix-community/plasma-manager";
     nixvim.url = "github:nix-community/nixvim";
+    catppuccin.url = "github:catppuccin/nix";
 
     windscribe.url = "github:parkerrdev/nixpkgs-windscribe";
   };
@@ -28,6 +29,7 @@
           ./modules/hardware-configuration.nix
 
           # Import some modules
+          inputs.catppuccin.nixosModules.catppuccin
           inputs.nixvim.nixosModules.nixvim
 
           # Custom options
@@ -81,6 +83,7 @@
               users."${username}" = {
                 imports = [ 
                   ./modules/home-manager/home.nix
+                  inputs.catppuccin.homeModules.catppuccin
                 ];
                 home.username = username;
                 home.homeDirectory = "/home/${username}";
