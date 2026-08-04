@@ -101,6 +101,7 @@
   home.pointerCursor = 
     let 
       getFrom = url: hash: name: {
+          enable = true;
           gtk.enable = true;
           x11.enable = true;
           name = name;
@@ -159,8 +160,11 @@
       };
     };
 
-    # Run `plasma-apply-colorscheme --list-schemes` for valid options
-    workspace.colorScheme = "CatppuccinMacchiatoMaroon"; 
+    workspace = {
+      # Run `plasma-apply-colorscheme --list-schemes` for valid options
+      colorScheme = "CatppuccinMacchiatoMaroon"; 
+      wallpaper = "${pkgs.kdePackages.plasma-workspace-wallpapers}/share/wallpapers/Mountain/contents/images_dark/5120x2880.png";
+    };
 
     desktop.mouseActions.verticalScroll = "switchVirtualDesktop";
 

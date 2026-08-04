@@ -16,22 +16,20 @@
     ffmpeg-full
     gparted
     hplip
-    kdePackages.kate
-    kitty
+    kdePackages.kate kitty
     libreoffice-qt librewolf lunatask
+    nicotine-plus
     openvpn
-    pcsx2
-    picard
+    pcsx2 picard
     qbittorrent
     rpcs3
-    spotiflac
-    syncthing
+    spek spotiflac syncthing
     vlc
     xournalpp
 
     # programming
     jdk
-    jetbrains.idea-oss
+    jetbrains.idea
 
     # RICE
     quickshell
