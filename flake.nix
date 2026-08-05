@@ -82,7 +82,10 @@
               # Basic home manager configuration
               users."${username}" = {
                 imports = [ 
+                  # Config files
                   ./modules/home-manager/home.nix
+                  ./modules/home-manager/kde-plasma.nix
+                  # Modules
                   inputs.catppuccin.homeModules.catppuccin
                 ];
                 home.username = username;
