@@ -282,7 +282,6 @@
           {
             iconTasks = {
               launchers = [
-                "applications:systemsettings.desktop"
                 "applications:org.kde.dolphin.desktop"
                 "applications:org.kde.konsole.desktop"
                 "applications:librewolf.desktop"
@@ -415,6 +414,12 @@
         "Effect-slide".SlideBackground = false;
         # Snap windows to the center when moving them
         Windows.CenterSnapZone = 20;
+        
+        # Scripts
+        "Script-maxpadd" = {
+          dockMargin = 20;
+          gapSize = 12;
+        };
       };
     };
   };
