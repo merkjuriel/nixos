@@ -31,7 +31,7 @@
     syntaxHighlighting.enable = true;
 
     shellAliases = {
-      ls = "eza --icons";
+      ls = "eza --icons always";
       "_ls" = "command ls";
       todo = "grep -rnoT 'TODO*:.*'";
     };
