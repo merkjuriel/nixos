@@ -1,0 +1,33 @@
+{
+    "output": {
+        "autogain#0": {
+            "bypass": false,
+            "force-silence": false,
+            "input-gain": 0.0,
+            "maximum-history": 60,
+            "output-gain": 0.0,
+            "reference": "Geometric Mean (MSI)",
+            "silence-threshold": -70.0,
+            "target": -15.0
+        },
+        "blocklist": [],
+        "crusher#0": {
+            "anti-aliasing": 0.5,
+            "bit-reduction": 8.0,
+            "bypass": false,
+            "dc": 0.0,
+            "input-gain": 0.0,
+            "lfo-active": false,
+            "lfo-range": 20,
+            "lfo-rate": 0.3,
+            "mode": "Logarithmic",
+            "morph": 1.0,
+            "output-gain": 0.0,
+            "sample-reduction": 4
+        },
+        "plugins_order": [
+            "autogain#0",
+            "crusher#0"
+        ]
+    }
+}

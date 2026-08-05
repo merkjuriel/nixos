@@ -480,6 +480,13 @@
     ];
   };
 
+  # EasyEffects
+  home.file.".local/share/easyeffects" = {
+    source = config.lib.file.mkOutOfStoreSymlink "${osConfig.mine.nixPath}/extra-config/easyeffects";
+    force = true;
+    recursive = true;
+  };
+
 
   # -- SERVICES --
 
