@@ -100,7 +100,7 @@
               };
               time = {
                 showSeconds = "onlyInTooltip";
-                format = "24h";
+                format = "12h";
               };
               font = {
                 family = "Noto Sans";
