@@ -8,7 +8,7 @@
             "floor-active": false,
             "harmonics": 8.5,
             "input-gain": 0.0,
-            "output-gain": 0.0,
+            "output-gain": -3.0,
             "scope": 100.0
         },
         "blocklist": [],
@@ -131,7 +131,7 @@
             },
             "mode": "FFT",
             "num-bands": 10,
-            "output-gain": -7.0,
+            "output-gain": -10.0,
             "pitch-left": 0.0,
             "pitch-right": 0.0,
             "right": {
@@ -251,20 +251,7 @@
         "level_meter#0": {
             "bypass": false
         },
-        "loudness#0": {
-            "bypass": false,
-            "clipping": false,
-            "clipping-range": 6.0,
-            "fft": "4096",
-            "iir-approximation": "Best",
-            "input-gain": 0.0,
-            "mode": "IIR",
-            "output-gain": 0.0,
-            "std": "ISO226-2003",
-            "volume": -3.0
-        },
         "plugins_order": [
-            "loudness#0",
             "reverb#0",
             "bass_enhancer#0",
             "equalizer#0",

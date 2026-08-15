@@ -30,6 +30,7 @@
     # programming
     jdk
     jetbrains.idea
+    python3
 
     # RICE
     quickshell

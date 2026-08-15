@@ -152,6 +152,13 @@
 
   # -- EXTRA CONFIGURATION: OTHER --
 
+  # MusicBrainz Picard
+  xdg.configFile."MusicBrainz" = {
+    source = config.lib.file.mkOutOfStoreSymlink "${osConfig.mine.nixPath}/extra-config/MusicBrainz";
+    force = true;
+    recursive = true;
+  };
+
   programs.librewolf = {
     enable = true;
 
