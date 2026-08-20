@@ -12,7 +12,7 @@
     # general
     anki-bin
     cava
-    easyeffects
+    easyeffects exfatprogs
     ffmpeg-full
     gparted
     hplip
