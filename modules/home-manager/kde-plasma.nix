@@ -22,7 +22,7 @@
     input.keyboard.options = [ "compose:ralt" ];
 
     kwin.virtualDesktops.names = [
-      "Home" "School" "Projects" "misc"
+      "Home" "School" "Projects" "Music" "misc"
     ];
 
     panels = [
