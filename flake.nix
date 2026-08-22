@@ -8,6 +8,7 @@
     catppuccin.url = "github:catppuccin/nix";
 
     windscribe.url = "github:parkerrdev/nixpkgs-windscribe";
+    pano-scrobbler-flake.url = "github:kawaiiDango/pano-scrobbler-flake";
   };
 
   outputs = 
@@ -68,6 +69,8 @@
             imports = [
               home-manager.nixosModules.home-manager
             ];
+
+            environment.systemPackages = [ inputs.pano-scrobbler-flake.packages.${"x86_64-linux"}.default ];
 
 
             # -- HOME MANAGER --
