@@ -3,7 +3,7 @@
         "bass_enhancer#0": {
             "amount": 0.5,
             "blend": 5.0,
-            "bypass": false,
+            "bypass": true,
             "floor": 20.0,
             "floor-active": false,
             "harmonics": 8.5,
