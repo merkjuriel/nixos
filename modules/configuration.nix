@@ -166,6 +166,9 @@
   # Enable controllers
   hardware.steam-hardware.enable = true;
 
+  # Tailscale
+  services.tailscale.enable = true;
+
   # Install zsh
   programs.zsh.enable = true;
   users.defaultUserShell = pkgs.zsh;
