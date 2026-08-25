@@ -215,7 +215,7 @@
         };
         dimDisplay = {
           enable = true;
-          idleTimeout = 300; # 5 minutes
+          idleTimeout = 180; # 3 minutes
         };
         turnOffDisplay = {
           idleTimeout = 480; # 8 minutes
@@ -238,11 +238,11 @@
         };
         dimDisplay = {
           enable = true;
-          idleTimeout = 180; # 3 minutes
+          idleTimeout = 60; # 1 minute
         };
         turnOffDisplay = {
           idleTimeout = 300; # 5 minutes
-          idleTimeoutWhenLocked = 60; # 1 minute
+          idleTimeoutWhenLocked = 30; # 30 seconds
         };
 
         whenLaptopLidClosed = "hibernate";
