@@ -21,6 +21,16 @@
 
     input.keyboard.options = [ "compose:ralt" ];
 
+    input.touchpads = [
+      {
+        enable = true;
+        name = "VEN_04F3:00 04F3:32A9 Touchpad";
+        productId = "32a9";
+        vendorId = "04f3";
+        naturalScroll = true;
+      }
+    ];
+
     kwin.virtualDesktops.names = [
       "Home" "School" "Projects" "Music" "misc"
     ];
