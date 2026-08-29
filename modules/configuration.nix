@@ -5,6 +5,14 @@
 { config, pkgs, lib, ... }:
 
 {
+  # -- NIXOS-REBUILD --
+  
+  # Start gc when only min-free storage is left
+  # And stop gc when max-free storage is available
+  nix.settings.min-free = 10000000000; # 10 GB
+  nix.settings.max-free = 25000000000; # 25 GB
+
+
   # -- GENERAL SETTINGS --
 
   # Enables wireless support via wpa_supplicant.
