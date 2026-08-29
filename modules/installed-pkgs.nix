@@ -23,7 +23,7 @@
     pcsx2 picard
     qbittorrent
     rpcs3
-    spek spotiflac syncthing
+    spek syncthing
     vlc
     xournalpp
 

@@ -73,6 +73,14 @@
             environment.systemPackages = [ inputs.pano-scrobbler-flake.packages.${"x86_64-linux"}.default ];
 
 
+            # -- NIXOS-REBUILD --
+            
+            # Start gc when only min-free storage is left
+            # And stop gc when max-free storage is available
+            min-free = 10000000000; # 10 GB
+            max-free = 25000000000; # 25 GB
+
+
             # -- HOME MANAGER --
 
             home-manager = {
