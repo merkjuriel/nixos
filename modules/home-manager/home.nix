@@ -159,6 +159,13 @@
     recursive = true;
   };
 
+  # MusicBrainz Picard
+  xdg.configFile."xournalpp" = {
+    source = config.lib.file.mkOutOfStoreSymlink "${osConfig.mine.nixPath}/extra-config/xournalpp";
+    force = true;
+    recursive = true;
+  };
+
   programs.librewolf = {
     enable = true;
 

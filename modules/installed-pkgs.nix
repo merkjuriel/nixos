@@ -36,6 +36,7 @@
     quickshell
 
     # terminal
+    btop
     git gh
     wget lolcat eza glow
     fastfetch terminal-colors
