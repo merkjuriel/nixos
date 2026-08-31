@@ -61,18 +61,18 @@
           {
             systemMonitor = {
               title = "Resources";
-              showTitle = false;
+              showTitle = true;
               showLegend = true;
               displayStyle = "org.kde.ksysguard.linechart";
               sensors = [
                 {
                   name = "cpu/all/usage";
-                  color = "61,174,233";
+                  color = "153,238,231";
                   label = "CPU %";
                 }
                 {
                   name = "gpu/all/usage";
-                  color = "233,61,156";
+                  color = "238,153,160";
                   label = "GPU %";
                 }
               ];
@@ -93,6 +93,8 @@
                   "org.kde.plasma.volume"
                   "org.kde.plasma.brightness"
                   "org.kde.plasma.display"
+                  "org.kde.plasma.mediacontroller"
+                  "kde.plasma.keyboardindicator"
                 ];
                 shown = [
                   "org.kde.plasma.networks"
@@ -146,6 +148,7 @@
                 "applications:org.kde.dolphin.desktop"
                 "applications:org.kde.konsole.desktop"
                 "applications:librewolf.desktop"
+                "applications:com.github.xournalpp.xournalpp.desktop"
               ];
             };
           }
