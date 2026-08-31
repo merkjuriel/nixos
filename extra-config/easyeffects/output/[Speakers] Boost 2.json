@@ -131,7 +131,7 @@
             },
             "mode": "FFT",
             "num-bands": 10,
-            "output-gain": -6.5,
+            "output-gain": -8.0,
             "pitch-left": 0.0,
             "pitch-right": 0.0,
             "right": {
