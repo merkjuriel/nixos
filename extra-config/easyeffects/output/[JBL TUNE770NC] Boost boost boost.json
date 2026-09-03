@@ -46,6 +46,13 @@
             "threshold": -12.0,
             "wet": 0.20000000000000004
         },
+        "crossfeed#0": {
+            "bypass": false,
+            "fcut": 700,
+            "feed": 4.5,
+            "input-gain": 0.0,
+            "output-gain": 0.0
+        },
         "equalizer#0": {
             "balance": 0.0,
             "bypass": false,
@@ -540,6 +547,7 @@
             "equalizer#0",
             "compressor#0",
             "reverb#0",
+            "crossfeed#0",
             "level_meter#0"
         ],
         "reverb#0": {
