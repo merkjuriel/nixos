@@ -6,7 +6,7 @@
   <property name="pressureMultiplier" value="1"/>
   <property name="zoomGesturesEnabled" value="true"/>
   <property name="selectedToolbar" value="Floating Toolbox (experimental) Copy"/>
-  <property name="lastSavePath" value="/home/me/Documents/Obsidian/Personal/Uni/Year 1 - Fall 2026/MATH 1050"/>
+  <property name="lastSavePath" value="/home/me/Documents/Obsidian/Personal/Uni/Year 1 - Fall 2026/MATH 1020"/>
   <property name="lastOpenPath" value="/home/me/Documents/Obsidian/Personal/Uni/Year 1 - Fall 2026/MATH 1020"/>
   <property name="lastImagePath" value=""/>
   <property name="edgePanSpeed" value="20"/>
@@ -14,9 +14,9 @@
   <property name="zoomStep" value="10"/>
   <property name="zoomStepScroll" value="2"/>
   <property name="displayDpi" value="-1"/>
-  <property name="mainWndWidth" value="1175"/>
-  <property name="mainWndHeight" value="798"/>
-  <property name="maximized" value="false"/>
+  <property name="mainWndWidth" value="1103"/>
+  <property name="mainWndHeight" value="630"/>
+  <property name="maximized" value="true"/>
   <property name="showToolbar" value="true"/>
   <property name="showSidebar" value="true"/>
   <property name="sidebarWidth" value="151"/>
@@ -221,7 +221,7 @@
     </data>
   </data>
   <data name="tools">
-    <attribute name="current" type="string" value="selectRect"/>
+    <attribute name="current" type="string" value="selectObject"/>
     <data name="drawArrow"/>
     <data name="drawCoordinateSystem"/>
     <data name="drawDoubleArrow"/>
@@ -234,7 +234,7 @@
     </data>
     <data name="hand"/>
     <data name="highlighter">
-      <attribute name="color" type="hex" value="ff00c0ff"/>
+      <attribute name="color" type="hex" value="ff64baff"/>
       <attribute name="drawingType" type="string" value="strokeRecognizer"/>
       <attribute name="fill" type="int" value="0"/>
       <attribute name="fillAlpha" type="int" value="128"/>
@@ -250,7 +250,7 @@
       <attribute name="size" type="string" value="MEDIUM"/>
     </data>
     <data name="pen">
-      <attribute name="color" type="hex" value="ff000000"/>
+      <attribute name="color" type="hex" value="ff002e99"/>
       <attribute name="drawingType" type="string" value="strokeRecognizer"/>
       <attribute name="fill" type="int" value="0"/>
       <attribute name="fillAlpha" type="int" value="128"/>
