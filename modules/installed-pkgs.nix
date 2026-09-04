@@ -18,6 +18,7 @@
     hplip
     kdePackages.kate kitty
     libreoffice-qt librewolf lunatask
+    mpv
     nicotine-plus
     openvpn
     pcsx2 picard
