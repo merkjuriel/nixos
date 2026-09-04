@@ -284,7 +284,7 @@
             "mode": "IIR",
             "output-gain": 0.0,
             "std": "ISO226-2003",
-            "volume": 0.0
+            "volume": -3.0
         },
         "plugins_order": [
             "loudness#0",
@@ -321,7 +321,7 @@
             "mode": "LR > LR (Stereo Default)",
             "mutel": false,
             "muter": false,
-            "output-gain": -0.12,
+            "output-gain": -0.13,
             "phasel": false,
             "phaser": false,
             "sc-level": 1.0,
