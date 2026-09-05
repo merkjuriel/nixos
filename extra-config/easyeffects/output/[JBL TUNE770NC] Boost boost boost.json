@@ -47,7 +47,7 @@
             "wet": 0.20000000000000004
         },
         "crossfeed#0": {
-            "bypass": false,
+            "bypass": true,
             "fcut": 700,
             "feed": 4.5,
             "input-gain": 0.0,
