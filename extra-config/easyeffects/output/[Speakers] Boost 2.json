@@ -284,7 +284,7 @@
             "mode": "IIR",
             "output-gain": 0.0,
             "std": "ISO226-2003",
-            "volume": -1.0
+            "volume": -2.0
         },
         "plugins_order": [
             "loudness#0",
