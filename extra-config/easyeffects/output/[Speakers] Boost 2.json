@@ -98,7 +98,7 @@
                 },
                 "band5": {
                     "frequency": 1000.0,
-                    "gain": -1.5,
+                    "gain": 3.0,
                     "mode": "RLC (BT)",
                     "mute": false,
                     "q": 1.504760237537245,
@@ -215,7 +215,7 @@
                 },
                 "band5": {
                     "frequency": 1000.0,
-                    "gain": -1.5,
+                    "gain": 3.0,
                     "mode": "RLC (BT)",
                     "mute": false,
                     "q": 1.504760237537245,
@@ -284,7 +284,7 @@
             "mode": "IIR",
             "output-gain": 0.0,
             "std": "ISO226-2003",
-            "volume": -2.0
+            "volume": -3.0
         },
         "plugins_order": [
             "loudness#0",
