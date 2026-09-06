@@ -71,7 +71,7 @@
                 },
                 "band5": {
                     "frequency": 1000.0,
-                    "gain": -3.0,
+                    "gain": -0.4,
                     "mode": "RLC (BT)",
                     "mute": false,
                     "q": 1.504760237537245,
@@ -188,7 +188,7 @@
                 },
                 "band5": {
                     "frequency": 1000.0,
-                    "gain": -3.0,
+                    "gain": -0.4,
                     "mode": "RLC (BT)",
                     "mute": false,
                     "q": 1.504760237537245,
