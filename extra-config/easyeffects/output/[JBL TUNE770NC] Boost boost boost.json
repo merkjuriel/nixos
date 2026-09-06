@@ -483,7 +483,20 @@
         "level_meter#0": {
             "bypass": false
         },
+        "loudness#0": {
+            "bypass": false,
+            "clipping": false,
+            "clipping-range": 6.0,
+            "fft": "256",
+            "iir-approximation": "Best",
+            "input-gain": 0.0,
+            "mode": "IIR",
+            "output-gain": 0.0,
+            "std": "ISO226-2003",
+            "volume": 0.0
+        },
         "plugins_order": [
+            "loudness#0",
             "equalizer#1",
             "equalizer#0",
             "reverb#0",
