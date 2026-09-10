@@ -6,7 +6,7 @@
   <property name="pressureMultiplier" value="1"/>
   <property name="zoomGesturesEnabled" value="true"/>
   <property name="selectedToolbar" value="Floating Toolbox (experimental) Copy"/>
-  <property name="lastSavePath" value="/home/me/Documents/Obsidian/Personal/Uni/Year 1 - Fall 2026/COMM 1010"/>
+  <property name="lastSavePath" value="/home/me/Documents/Obsidian/Personal/Uni/Year 1 - Fall 2026/MATH 1020"/>
   <property name="lastOpenPath" value="/home/me/Documents/Obsidian/Personal/Uni/Year 1 - Fall 2026/MATH 1020"/>
   <property name="lastImagePath" value=""/>
   <property name="edgePanSpeed" value="20"/>
@@ -81,7 +81,7 @@
   <property name="snapGrid" value="false"/>
   <property name="snapGridTolerance" value="0.5"/>
   <property name="snapGridSize" value="14.17"/>
-  <property name="strokeRecognizerMinSize" value="40"/>
+  <property name="strokeRecognizerMinSize" value="10"/>
   <property name="touchDrawing" value="false"/>
   <property name="gtkTouchInertialScrolling" value="true"/>
   <property name="pressureGuessing" value="false"/>
@@ -234,7 +234,7 @@
     </data>
     <data name="hand"/>
     <data name="highlighter">
-      <attribute name="color" type="hex" value="ffcd9ef7"/>
+      <attribute name="color" type="hex" value="ff002e99"/>
       <attribute name="drawingType" type="string" value="strokeRecognizer"/>
       <attribute name="fill" type="int" value="0"/>
       <attribute name="fillAlpha" type="int" value="128"/>
