@@ -282,7 +282,7 @@
             "iir-approximation": "Best",
             "input-gain": 0.0,
             "mode": "IIR",
-            "output-gain": 0.0,
+            "output-gain": 2.0,
             "std": "ISO226-2003",
             "volume": -3.0
         },
