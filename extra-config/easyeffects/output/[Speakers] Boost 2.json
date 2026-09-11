@@ -15,7 +15,7 @@
         "delay#0": {
             "bypass": false,
             "centimeters-l": 0.0,
-            "centimeters-r": 3.5,
+            "centimeters-r": 13.0,
             "dry-l": -80.01,
             "dry-r": -80.01,
             "input-gain": 0.0,
