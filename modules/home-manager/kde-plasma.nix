@@ -32,7 +32,7 @@
     ];
 
     kwin.virtualDesktops.names = [
-      "Home" "School" "Projects" "Music" "misc"
+      "Home" "School" "Projects" "misc"
     ];
 
     panels = [
