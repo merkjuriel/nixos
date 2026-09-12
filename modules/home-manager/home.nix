@@ -190,6 +190,7 @@
         # QoL
         vscodevim.vim
         shd101wyy.markdown-preview-enhanced
+        arrterian.nix-env-selector
 
         # Languages
         vscjava.vscode-java-debug
