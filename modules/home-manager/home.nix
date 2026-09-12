@@ -185,14 +185,18 @@
     enable = true;
 
     # extensions
-    profiles.default.extensions = with pkgs.vscode-extensions; [
-      vscjava.vscode-java-debug
-      redhat.java
-      vscodevim.vim
-      # We are already using global catppuccin
-      #catppuccin.catppuccin-vsc
-      #catppuccin.catppuccin-vsc-icons
-    ];
+    profiles.default = {
+      extensions = with pkgs.vscode-extensions; [
+        vscjava.vscode-java-debug
+        redhat.java
+        vscodevim.vim
+        shd101wyy.markdown-preview-enhanced
+        ms-python.python
+        # We are already using global catppuccin
+        #catppuccin.catppuccin-vsc
+        #catppuccin.catppuccin-vsc-icons
+      ];
+    };
   };
 
   # EasyEffects
