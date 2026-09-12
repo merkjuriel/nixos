@@ -187,11 +187,15 @@
     # extensions
     profiles.default = {
       extensions = with pkgs.vscode-extensions; [
-        vscjava.vscode-java-debug
-        redhat.java
+        # QoL
         vscodevim.vim
         shd101wyy.markdown-preview-enhanced
+
+        # Languages
+        vscjava.vscode-java-debug
+        redhat.java
         ms-python.python
+
         # We are already using global catppuccin
         #catppuccin.catppuccin-vsc
         #catppuccin.catppuccin-vsc-icons
