@@ -184,6 +184,8 @@
   programs.vscodium = {
     enable = true;
 
+    mutableExtensionsDir = true;
+
     # extensions
     profiles.default = {
       extensions = with pkgs.vscode-extensions; [

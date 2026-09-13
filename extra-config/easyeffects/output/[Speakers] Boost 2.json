@@ -13,7 +13,7 @@
         },
         "blocklist": [],
         "delay#0": {
-            "bypass": false,
+            "bypass": true,
             "centimeters-l": 0.0,
             "centimeters-r": 13.0,
             "dry-l": -80.01,
