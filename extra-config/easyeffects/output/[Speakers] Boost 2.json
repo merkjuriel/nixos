@@ -271,6 +271,21 @@
             },
             "split-channels": false
         },
+        "filter#0": {
+            "balance": 0.0,
+            "bypass": false,
+            "decramp": "x2",
+            "equal-mode": "IIR",
+            "frequency": 24000.0,
+            "gain": 0.0,
+            "input-gain": 0.0,
+            "mode": "RLC (BT)",
+            "output-gain": 0.0,
+            "quality": 0.0,
+            "slope": "x3",
+            "type": "Low-pass",
+            "width": 0.0
+        },
         "level_meter#0": {
             "bypass": false
         },
@@ -295,6 +310,7 @@
             "reverb#0",
             "bass_enhancer#0",
             "equalizer#0",
+            "filter#0",
             "stereo_tools#0",
             "delay#0",
             "level_meter#0"
