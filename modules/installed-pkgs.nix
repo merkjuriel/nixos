@@ -46,6 +46,7 @@
     xclip wayclip
 
     # unfree
+    discord
     obsidian
   ];
 
