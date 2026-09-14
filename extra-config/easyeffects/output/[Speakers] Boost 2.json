@@ -1,16 +1,5 @@
 {
     "output": {
-        "bass_enhancer#0": {
-            "amount": 0.0,
-            "blend": 0.0,
-            "bypass": true,
-            "floor": 20.0,
-            "floor-active": false,
-            "harmonics": 8.5,
-            "input-gain": 0.0,
-            "output-gain": 0.0,
-            "scope": 100.0
-        },
         "blocklist": [],
         "delay#0": {
             "bypass": true,
@@ -308,7 +297,6 @@
             "level_meter#1",
             "loudness#0",
             "reverb#0",
-            "bass_enhancer#0",
             "equalizer#0",
             "filter#0",
             "stereo_tools#0",
