@@ -271,7 +271,7 @@
             "mode": "RLC (BT)",
             "output-gain": 0.0,
             "quality": 0.0,
-            "slope": "x3",
+            "slope": "x1",
             "type": "Low-pass",
             "width": 0.0
         },

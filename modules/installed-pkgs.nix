@@ -31,6 +31,7 @@
     # programming
     jdk
     jetbrains.idea
+    jetbrains.jdk
     python3
 
     # RICE
