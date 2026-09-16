@@ -33,6 +33,7 @@
     jetbrains.idea
     jetbrains.jdk
     python3
+    vscodium.fhs
 
     # RICE
     quickshell

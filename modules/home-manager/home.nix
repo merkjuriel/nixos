@@ -181,8 +181,9 @@
 
   };
 
-  programs.vscodium = {
+  programs.vscode = {
     enable = true;
+    package = pkgs.vscodium.fhs;
 
     mutableExtensionsDir = true;
 
@@ -195,8 +196,6 @@
         arrterian.nix-env-selector
 
         # Languages
-        vscjava.vscode-java-debug
-        redhat.java
         ms-python.python
 
         # We are already using global catppuccin
