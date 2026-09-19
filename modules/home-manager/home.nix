@@ -181,7 +181,7 @@
 
   };
 
-  programs.vscodium  = {
+  programs.vscodium = {
     enable = true;
     package = pkgs.vscodium.fhs;
 
@@ -197,6 +197,9 @@
 
         # Languages
         ms-python.python
+
+        # Other
+        leonardssh.vscord
 
         # We are already using global catppuccin
         #catppuccin.catppuccin-vsc
