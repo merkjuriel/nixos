@@ -181,6 +181,12 @@
 
   };
 
+  # VSCodium
+  xdg.configFile."VSCodium/User/profiles" = {
+    source = config.lib.file.mkOutOfStoreSymlink "${osConfig.mine.nixPath}/extra-config/VSCodium/User/profiles";
+    force = true;
+    recursive = true;
+  };
   programs.vscodium = {
     enable = true;
     package = pkgs.vscodium.fhs;
