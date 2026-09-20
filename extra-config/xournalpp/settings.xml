@@ -6,7 +6,7 @@
   <property name="pressureMultiplier" value="1"/>
   <property name="zoomGesturesEnabled" value="true"/>
   <property name="selectedToolbar" value="Floating Toolbox (experimental) Copy"/>
-  <property name="lastSavePath" value="/home/me/Documents/Obsidian/Personal/Uni/Year 1 - Fall 2026/MATH 1050"/>
+  <property name="lastSavePath" value="/home/me/Documents/Obsidian/Personal/Uni/Year 1 - Fall 2026/MATH 1020"/>
   <property name="lastOpenPath" value="/home/me/Documents/Obsidian/Personal/Uni/Year 1 - Fall 2026/MATH 1050"/>
   <property name="lastImagePath" value=""/>
   <property name="edgePanSpeed" value="20"/>
@@ -84,7 +84,7 @@
   <property name="strokeRecognizerMinSize" value="10"/>
   <property name="touchDrawing" value="false"/>
   <property name="gtkTouchInertialScrolling" value="true"/>
-  <property name="pressureGuessing" value="false"/>
+  <property name="pressureGuessing" value="true"/>
   <property name="recolor.enabled" value="false"/>
   <property name="recolor.sidebar" value="false"/>
   <property name="recolor.dark" value="4281349190"/>
@@ -129,12 +129,12 @@
   <property name="stabilizerAveragingMethod" value="2"/>
   <property name="stabilizerPreprocessor" value="0"/>
   <property name="stabilizerBuffersize" value="21"/>
-  <property name="stabilizerSigma" value="0.5"/>
+  <property name="stabilizerSigma" value="0.55"/>
   <property name="stabilizerDeadzoneRadius" value="0.3"/>
   <property name="stabilizerDrag" value="0.4"/>
   <property name="stabilizerMass" value="5"/>
   <property name="stabilizerCuspDetection" value="true"/>
-  <property name="stabilizerFinalizeStroke" value="false"/>
+  <property name="stabilizerFinalizeStroke" value="true"/>
   <property name="colorPalette" value="/nix/store/dnc822yrd65910zljgc97h5jwr2bwa72-xournalpp-1.3.7/share/xournalpp/palettes/xournalpp.gpl"/>
   <property name="latexSettings.autoCheckDependencies" value="true"/>
   <property name="latexSettings.defaultText" value="x^2"/>
@@ -256,7 +256,7 @@
       <attribute name="size" type="string" value="MEDIUM"/>
     </data>
     <data name="pen">
-      <attribute name="color" type="hex" value="ffed5353"/>
+      <attribute name="color" type="hex" value="ff3a9104"/>
       <attribute name="drawingType" type="string" value="strokeRecognizer"/>
       <attribute name="fill" type="int" value="0"/>
       <attribute name="fillAlpha" type="int" value="128"/>
