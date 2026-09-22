@@ -1,4 +1,16 @@
 {
+  "buffer_font_size": 14.0,
+  "buffer_font_weight": 400.0,
+  "buffer_line_height": "comfortable",
+  "buffer_font_family": ".ZedMono",
+  "terminal": {
+    
+  },
+  "vim": {
+    "show_edit_predictions_in_normal_mode": false
+  },
+  "proxy": "",
+  "soft_wrap": "bounded",
   "diagnostics": {
     "inline": {
       "enabled": true
