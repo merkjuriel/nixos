@@ -181,12 +181,17 @@
 
   };
 
-  # VSCodium
-  xdg.configFile."VSCodium/User/profiles" = {
-    source = config.lib.file.mkOutOfStoreSymlink "${osConfig.mine.nixPath}/extra-config/VSCodium/User/profiles";
+  # Zed
+  programs.zed-editor = {
+    enable = true;
+  };
+  xdg.configFile."zed" = {
+    source = config.lib.file.mkOutOfStoreSymlink "${osConfig.mine.nixPath}/extra-config/zed";
     force = true;
     recursive = true;
   };
+
+  # VSCodium
   programs.vscodium = {
     enable = true;
     package = pkgs.vscodium.fhs;
@@ -212,6 +217,11 @@
         #catppuccin.catppuccin-vsc-icons
       ];
     };
+  };
+  xdg.configFile."VSCodium/User/profiles" = {
+    source = config.lib.file.mkOutOfStoreSymlink "${osConfig.mine.nixPath}/extra-config/VSCodium/User/profiles";
+    force = true;
+    recursive = true;
   };
 
   # EasyEffects

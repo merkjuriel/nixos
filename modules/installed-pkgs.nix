@@ -34,6 +34,7 @@
     jetbrains.jdk
     python3
     vscodium.fhs
+    zed-editor
 
     # RICE
     quickshell

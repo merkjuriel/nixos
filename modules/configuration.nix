@@ -317,4 +317,9 @@
     ];
   };
 
+  # For zed-editor
+  # so language servers downloaded by Zed can resolve dynamic libraries 
+  # without wrapping and work out of the box
+  programs.nix-ld.enable = true;
+
 }

@@ -1,0 +1,27 @@
+{
+  "diagnostics": {
+    "inline": {
+      "enabled": true
+    }
+  },
+  "git": {
+    "inline_blame": {
+      "enabled": true
+    }
+  },
+  "minimap": {
+    "show": "auto"
+  },
+  "colorize_brackets": true,
+  "disable_ai": true,
+  "ui_font_family": ".ZedSans",
+  "vim_mode": true,
+  "auto_install_extensions": {
+    "catppuccin-icons": true
+  },
+  "icon_theme": "Catppuccin Macchiato",
+  "theme": {
+    "dark": "Catppuccin Macchiato (maroon)",
+    "light": "Catppuccin Macchiato (maroon)"
+  }
+}
