@@ -95,6 +95,8 @@
 
     # Auto-enroll ports
     autoEnable = true;
+
+    zed.enable = false;
   };
 
   # Cursor theme
