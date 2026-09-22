@@ -180,6 +180,9 @@
   # Autocompletion for system packages
   environment.pathsToLink = [ "/share/zsh" ];
 
+  # Direnv, for automatic environments in dirs
+  programs.direnv.enable = true;
+
   programs.nixvim = {
     enable = true;
 
