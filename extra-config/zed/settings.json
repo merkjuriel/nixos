@@ -24,6 +24,7 @@
   },
   "git": {
     "inline_blame": {
+      "show_commit_summary": true,
       "enabled": true
     }
   },
