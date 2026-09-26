@@ -33,6 +33,7 @@
     jetbrains.idea
     jetbrains.jdk
     python3
+    sqlitebrowser
     vscodium.fhs
     zed-editor
 
