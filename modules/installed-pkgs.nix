@@ -29,6 +29,7 @@
     xournalpp
 
     # programming
+    godot_4
     jdk
     jetbrains.idea
     jetbrains.jdk
