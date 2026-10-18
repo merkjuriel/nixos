@@ -28,6 +28,9 @@
     vlc
     xournalpp
 
+    # other
+    reaper
+
     # programming
     godot_4
     jdk
