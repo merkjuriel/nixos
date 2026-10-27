@@ -54,6 +54,7 @@
     xclip wayclip
 
     # unfree
+    cisco-packet-tracer_9
     discord
     obsidian
   ];
