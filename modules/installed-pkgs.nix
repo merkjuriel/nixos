@@ -42,6 +42,7 @@
     zed-editor
 
     # RICE
+    plasma-panel-colorizer
     quickshell
 
     # terminal

@@ -1,6 +1,15 @@
-{ config, pkgs, lib, ... }:
+{ config, pkgs, lib, osConfig, ... }:
 
 {
+  # Plasma panel colorizer
+  xdg.configFile."panel-colorizer/presets/Mine" = {
+    source = config.lib.file.mkOutOfStoreSymlink 
+        "${osConfig.mine.nixPath}/extra-config/panel-colorizer/presets/Mine";
+    force = true;
+    recursive = true;
+  };
+
+  # Plasma manager
   programs.plasma = {
     enable = true;
 
@@ -35,6 +44,7 @@
       "Home" "School" "Projects" "misc"
     ];
 
+    # ~.config/plasma-org.kde.plasma.desktop-appletsrc
     panels = [
       # Top panel
       {
@@ -99,6 +109,7 @@
                 shown = [
                   "org.kde.plasma.networks"
                   "org.kde.plasma.battery"
+                  "org.kde.merkuro.contact.applet"
                 ];
               };
             };
@@ -108,7 +119,7 @@
               date = {
                 enable = true;
                 format = "isoDate";
-                position = "belowTime";
+                position = "besideTime";
               };
               time = {
                 showSeconds = "onlyInTooltip";
@@ -117,7 +128,7 @@
               font = {
                 family = "Noto Sans";
                 weight = 400; # regular
-                size = 10;
+                size = 12;
               };
             };
           }
@@ -160,7 +171,7 @@
       effects = {
         desktopSwitching.animation = "slide";
         dimAdminMode.enable = true;
-        dimInactive.enable = true;
+        dimInactive.enable = false;
         minimization.animation = "squash";
         slideBack.enable = true;
         windowOpenClose.animation = "glide";
@@ -235,7 +246,7 @@
           idleTimeoutWhenLocked = 120; # 2 minutes
         };
 
-        whenLaptopLidClosed = "hibernate";
+        whenLaptopLidClosed = "sleep";
         inhibitLidActionWhenExternalMonitorConnected = false;
 
         powerButtonAction = "showLogoutScreen";
@@ -283,6 +294,17 @@
         "Script-maxpadd" = {
           dockMargin = 20;
           gapSize = 12;
+        };
+      };
+
+      "plasma-org.kde.plasma.desktop-appletsrc" = {
+        presetAutoloading = {
+          "enabled" = true;
+          "filterByActive" = false;
+          "filterByScreen"= true;
+
+          "normal" = "${config.xdg.configHome}/.config/panel-colorizer/presets/Mine";
+          "maximized" = "${pkgs.plasma-panel-colorizer}/share/plasma/plasmoids/luisbocanegra.panel.colorizer/contents/ui/presets/Default";
         };
       };
     };
