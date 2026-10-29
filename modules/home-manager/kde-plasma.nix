@@ -2,12 +2,6 @@
 
 {
   # Plasma panel colorizer
-  #xdg.configFile."panel-colorizer/presets/Mine" = {
-  #  source = config.lib.file.mkOutOfStoreSymlink 
-  #      "${osConfig.mine.nixPath}/extra-config/panel-colorizer/presets/Mine";
-  #  force = true;
-  #  recursive = true;
-  #};
   systemd.user.tmpfiles.rules = [
     # Type Path Mode User Group Age Argument
     "C+= ${config.xdg.configHome}/panel-colorizer/presets/Mine - - - - ${osConfig.mine.nixPath}/extra-config/panel-colorizer/presets/Mine"

@@ -42,6 +42,7 @@
     zed-editor
 
     # RICE
+    klassy
     plasma-panel-colorizer
     quickshell
 
