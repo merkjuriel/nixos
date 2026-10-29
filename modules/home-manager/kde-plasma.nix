@@ -105,11 +105,11 @@
                   "org.kde.plasma.display"
                   "org.kde.plasma.mediacontroller"
                   "kde.plasma.keyboardindicator"
+                  "org.kde.merkuro.contact.applet"
                 ];
                 shown = [
                   "org.kde.plasma.networks"
                   "org.kde.plasma.battery"
-                  "org.kde.merkuro.contact.applet"
                 ];
               };
             };
@@ -129,6 +129,23 @@
                 family = "Noto Sans";
                 weight = 400; # regular
                 size = 12;
+              };
+            };
+          }
+          {
+            name = "luisbocanegra.panel.colorizer";
+            config = {
+              General = {
+                isEnabled = true;
+                hideWidget = true;
+                lastPreset = "${config.xdg.configHome}/panel-colorizer/presets/Mine";
+                presetAutoloading = lib.concatStrings [
+                  ''{''
+                  ''"enabled":true,''
+                  ''"normal":"${config.xdg.configHome}/panel-colorizer/presets/Mine",''
+                  ''"maximized":"${pkgs.plasma-panel-colorizer}/share/plasma/plasmoids/luisbocanegra.panel.colorizer/contents/ui/presets/Default"''
+                  ''}''
+                ];
               };
             };
           }
@@ -294,17 +311,6 @@
         "Script-maxpadd" = {
           dockMargin = 20;
           gapSize = 12;
-        };
-      };
-
-      "plasma-org.kde.plasma.desktop-appletsrc" = {
-        presetAutoloading = {
-          "enabled" = true;
-          "filterByActive" = false;
-          "filterByScreen"= true;
-
-          "normal" = "${config.xdg.configHome}/.config/panel-colorizer/presets/Mine";
-          "maximized" = "${pkgs.plasma-panel-colorizer}/share/plasma/plasmoids/luisbocanegra.panel.colorizer/contents/ui/presets/Default";
         };
       };
     };
