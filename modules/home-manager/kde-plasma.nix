@@ -201,7 +201,6 @@
 
       titlebarButtons = {
         left = [
-          "on-all-desktops"
           "keep-above-windows"
         ];
         right = [
