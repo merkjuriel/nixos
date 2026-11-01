@@ -120,7 +120,7 @@
             digitalClock = {
               date = {
                 enable = true;
-                format = "isoDate";
+                format = "yyyy-MM-dd ";
                 position = "besideTime";
               };
               time = {
