@@ -19,7 +19,7 @@
   <property name="maximized" value="true"/>
   <property name="showToolbar" value="true"/>
   <property name="showSidebar" value="false"/>
-  <property name="sidebarWidth" value="149"/>
+  <property name="sidebarWidth" value="50"/>
   <property name="sidebarNumberingStyle" value="1"/>
   <property name="sidebarOnRight" value="false"/>
   <property name="scrollbarOnLeft" value="true"/>
@@ -135,7 +135,7 @@
   <property name="stabilizerMass" value="5"/>
   <property name="stabilizerCuspDetection" value="true"/>
   <property name="stabilizerFinalizeStroke" value="true"/>
-  <property name="colorPalette" value="/nix/store/8v12b095py6x9zr0vgblnmsna27bqb3p-xournalpp-1.3.8/share/xournalpp/palettes/xournalpp.gpl"/>
+  <property name="colorPalette" value="/nix/store/mjl8gjqdr8i4qkwz1mrxxi15g227q1kd-xournalpp-1.3.8/share/xournalpp/palettes/xournalpp.gpl"/>
   <property name="latexSettings.autoCheckDependencies" value="true"/>
   <property name="latexSettings.defaultText" value="x^2"/>
   <property name="latexSettings.globalTemplatePath" value="/home/me/.cache/appimage-run/9e7f28de191fcbe6bf2786e6d2dd3af721624446b1af813db2dd4c79fc0ece35/usr/share/xournalpp/resources/default_template.tex"/>
