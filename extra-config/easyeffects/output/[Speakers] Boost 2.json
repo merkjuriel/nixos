@@ -329,7 +329,7 @@
             "mode": "LR > LR (Stereo Default)",
             "mutel": false,
             "muter": false,
-            "output-gain": -0.07,
+            "output-gain": -0.06,
             "phasel": false,
             "phaser": false,
             "sc-level": 1.0,
