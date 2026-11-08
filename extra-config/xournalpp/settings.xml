@@ -6,7 +6,7 @@
   <property name="pressureMultiplier" value="1"/>
   <property name="zoomGesturesEnabled" value="true"/>
   <property name="selectedToolbar" value="Floating Toolbox (experimental) Copy"/>
-  <property name="lastSavePath" value="/home/me/Documents/Obsidian/Personal/Uni/Year 1 - Fall 2026/MATH 1050"/>
+  <property name="lastSavePath" value="/home/me/Documents/Obsidian/Personal/Uni/Year 1 - Fall 2026/MATH 1020"/>
   <property name="lastOpenPath" value="/home/me/Documents/Obsidian/Personal/Uni/Year 1 - Fall 2026/MATH 1020"/>
   <property name="lastImagePath" value=""/>
   <property name="edgePanSpeed" value="20"/>
@@ -227,7 +227,7 @@
     </data>
   </data>
   <data name="tools">
-    <attribute name="current" type="string" value="pen"/>
+    <attribute name="current" type="string" value="eraser"/>
     <data name="drawArrow"/>
     <data name="drawCoordinateSystem"/>
     <data name="drawDoubleArrow"/>
