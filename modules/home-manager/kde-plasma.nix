@@ -180,6 +180,7 @@
                 "applications:org.kde.dolphin.desktop"
                 "applications:org.kde.konsole.desktop"
                 "applications:librewolf.desktop"
+                "applications:md.obsidian.Obsidian.desktop"
                 "applications:com.github.xournalpp.xournalpp.desktop"
               ];
             };
