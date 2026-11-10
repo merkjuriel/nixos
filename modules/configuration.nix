@@ -180,6 +180,10 @@
   # Autocompletion for system packages
   environment.pathsToLink = [ "/share/zsh" ];
 
+  # VirtualBox (VM)
+  virtualisation.virtualbox.host.enable = true;
+  users.extraGroups.vboxusers.members = [ "user-with-access-to-virtualbox" ];
+
   # Direnv, for automatic environments in dirs
   programs.direnv.enable = true;
 

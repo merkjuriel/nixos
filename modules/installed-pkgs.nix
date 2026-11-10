@@ -25,7 +25,7 @@
     qbittorrent
     rpcs3
     spek syncthing
-    virtualbox vlc
+    vlc
     xournalpp
 
     # other
