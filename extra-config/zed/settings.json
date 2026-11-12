@@ -1,4 +1,5 @@
 {
+  "window_decorations": "server",
   "semantic_tokens": "combined",
   "reveal_if_open": true,
   "preferred_line_length": 80,
