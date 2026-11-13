@@ -151,6 +151,12 @@
     recursive = true;
   };
 
+  # Klassy
+  xdg.configFile."klassy" = {
+    source = config.lib.file.mkOutOfStoreSymlink "${osConfig.mine.nixPath}/extra-config/klassy";
+    force = true;
+    recursive = true;
+  };
 
   # -- EXTRA CONFIGURATION: OTHER --
 
