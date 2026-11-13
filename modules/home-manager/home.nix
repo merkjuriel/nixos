@@ -128,13 +128,6 @@
     enable = true;
   };
 
-  # Hyprland
-  xdg.configFile."hypr" = {
-    source = config.lib.file.mkOutOfStoreSymlink "${osConfig.mine.nixPath}/extra-config/hypr";
-    force = true;
-    recursive = true;
-  };
-
   # kitty
   programs.kitty = {
     enable = true;
@@ -144,35 +137,7 @@
     };
   };
 
-  # Quickshell
-  xdg.configFile."quickshell" = {
-    source = config.lib.file.mkOutOfStoreSymlink "${osConfig.mine.nixPath}/extra-config/quickshell";
-    force = true;
-    recursive = true;
-  };
-
-  # Klassy
-  xdg.configFile."klassy" = {
-    source = config.lib.file.mkOutOfStoreSymlink "${osConfig.mine.nixPath}/extra-config/klassy";
-    force = true;
-    recursive = true;
-  };
-
   # -- EXTRA CONFIGURATION: OTHER --
-
-  # MusicBrainz Picard
-  xdg.configFile."MusicBrainz" = {
-    source = config.lib.file.mkOutOfStoreSymlink "${osConfig.mine.nixPath}/extra-config/MusicBrainz";
-    force = true;
-    recursive = true;
-  };
-
-  # MusicBrainz Picard
-  xdg.configFile."xournalpp" = {
-    source = config.lib.file.mkOutOfStoreSymlink "${osConfig.mine.nixPath}/extra-config/xournalpp";
-    force = true;
-    recursive = true;
-  };
 
   programs.librewolf = {
     enable = true;
@@ -228,13 +193,6 @@
   };
   xdg.configFile."VSCodium/User/profiles" = {
     source = config.lib.file.mkOutOfStoreSymlink "${osConfig.mine.nixPath}/extra-config/VSCodium/User/profiles";
-    force = true;
-    recursive = true;
-  };
-
-  # EasyEffects
-  home.file.".local/share/easyeffects" = {
-    source = config.lib.file.mkOutOfStoreSymlink "${osConfig.mine.nixPath}/extra-config/easyeffects";
     force = true;
     recursive = true;
   };

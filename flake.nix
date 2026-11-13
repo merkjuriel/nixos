@@ -88,6 +88,7 @@
                   # Config files
                   ./modules/home-manager/home.nix
                   ./modules/home-manager/kde-plasma.nix
+                  ./modules/home-manager/symlinks.nix
                   # Modules
                   inputs.catppuccin.homeModules.catppuccin
                 ];
