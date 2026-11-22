@@ -38,6 +38,13 @@
             "threshold": -12.0,
             "wet": 0.0
         },
+        "crossfeed#0": {
+            "bypass": false,
+            "fcut": 700,
+            "feed": 4.5,
+            "input-gain": 0.0,
+            "output-gain": 0.0
+        },
         "equalizer#0": {
             "balance": 0.0,
             "bypass": false,
@@ -157,7 +164,7 @@
             },
             "mode": "FFT",
             "num-bands": 10,
-            "output-gain": -15.0,
+            "output-gain": 0.0,
             "pitch-left": 0.0,
             "pitch-right": 0.0,
             "right": {
@@ -294,7 +301,8 @@
             "equalizer#0",
             "compressor#0",
             "reverb#0",
-            "level_meter#0"
+            "level_meter#0",
+            "crossfeed#0"
         ],
         "reverb#0": {
             "amount": -12.0,
