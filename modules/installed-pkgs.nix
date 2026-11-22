@@ -30,7 +30,6 @@
 
     # other
     reaper
-    proton-vpn
 
     # programming
     godot_4
