@@ -6,7 +6,7 @@
   <property name="pressureMultiplier" value="1"/>
   <property name="zoomGesturesEnabled" value="true"/>
   <property name="selectedToolbar" value="Floating Toolbox (experimental) Copy"/>
-  <property name="lastSavePath" value="/home/me/Documents/Notes/Uni/Year 1 - Fall 2026/MATH 1020"/>
+  <property name="lastSavePath" value="/home/me/Documents/Notes/Uni/Year 1 - Fall 2026/MATH 1050"/>
   <property name="lastOpenPath" value="/home/me/Documents/Notes/Uni/Year 1 - Fall 2026/MATH 1050"/>
   <property name="lastImagePath" value=""/>
   <property name="edgePanSpeed" value="20"/>
@@ -15,11 +15,11 @@
   <property name="zoomStepScroll" value="2"/>
   <property name="displayDpi" value="-1"/>
   <property name="mainWndWidth" value="1162"/>
-  <property name="mainWndHeight" value="642"/>
+  <property name="mainWndHeight" value="1187"/>
   <property name="maximized" value="false"/>
   <property name="showToolbar" value="true"/>
   <property name="showSidebar" value="false"/>
-  <property name="sidebarWidth" value="149"/>
+  <property name="sidebarWidth" value="50"/>
   <property name="sidebarNumberingStyle" value="1"/>
   <property name="sidebarOnRight" value="false"/>
   <property name="scrollbarOnLeft" value="true"/>
