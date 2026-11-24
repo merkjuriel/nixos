@@ -50,9 +50,13 @@
     localVariables = {
       ENABLE_CORRECTION = "true";
       EDITOR = "nvim";
+      
+      # %(5~|%-1~/…/%3~|%4~)
+      # if path is at least 5 elements long,
+      # prints first dir, then ..., then last 3 dirs
       PROMPT = ''
          
-        %F{002}┌─(%F{001}%B%n@%m%b%F{002})─[%f%B%~%b%F{002}]
+        %F{002}┌─(%F{001}%B%n@%m%b%F{002})─[%f%B%(4~|%-1~/…/%2~|%3~)%b%F{002}]
         └─%F{001}%B$%b%f '';
     };
   };
